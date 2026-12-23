@@ -3,174 +3,216 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>北九州跨年旅 · 2026–27</title>
-  <meta name="description" content="2026.12.26 – 2027.01.06 北九州跨年 12 天：路線地圖、照片月曆、一眼看懂的行程時間尺。" />
+  <title>北九州跨年旅 · 2026–27 雙版本導覽</title>
+  <meta name="description" content="2026.12.26 – 2027.01.06 北九州跨年 12 天 11 夜：時間尺總覽版與寫真 Bento 版雙分頁切換。" />
   <meta property="og:title" content="北九州跨年旅 · 2026–27" />
-  <meta property="og:description" content="12 天 11 夜北九州跨年旅遊指南，簡單好懂、手機優先。" />
+  <meta property="og:description" content="12 天 11 夜北九州跨年旅遊指南，一鍵切換時間尺總覽版與寫真 Bento 版。" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="./images/bg_kanmon.jpg" />
-  <meta name="theme-color" content="#F7F1E6" />
+  <meta property="og:image" content="./portal-assets/hero_kyushu.webp" />
+  <meta name="theme-color" content="#FAF7F2" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A4452C'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23FFFDF9' stroke-opacity='0.5' stroke-width='2.5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='700' fill='%23FFFDF9'%3E%E5%86%AC%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=6" />
+  <link rel="stylesheet" href="./portal.css" />
 </head>
 <body>
-  <a href="#main" class="skip-link">跳至內容</a>
+  <header class="portal-bar" role="banner">
+    <div class="portal-bar__inner">
+      <a href="#home" class="portal-brand" id="brandLink" aria-label="北九州跨年旅首頁">
+        <span class="portal-seal" aria-hidden="true">冬</span>
+        <span class="portal-brand__text">北九州跨年旅</span>
+      </a>
 
-  <header class="topbar" id="topbar">
-    <div class="topbar-inner">
-      <button type="button" class="topbar-brand" id="brandBtn" aria-label="回到首頁">
-        <span class="seal" aria-hidden="true">冬</span>
-        <span class="topbar-title">北九州跨年旅</span>
-      </button>
-      <span class="countdown-pill" id="countdownPill">倒數中…</span>
-      <button type="button" class="icon-btn" id="moreMenuBtn" aria-label="更多功能" aria-haspopup="dialog">
-        <span aria-hidden="true">⋯</span>
-      </button>
+      <nav class="portal-tabs" role="tablist" aria-label="行程版本分頁">
+        <button
+          type="button"
+          class="portal-tab is-active"
+          id="tab-home"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-home"
+          data-tab="home"
+        >
+          <span class="portal-tab__ico" aria-hidden="true">🏠</span>
+          <span class="portal-tab__txt">首頁</span>
+        </button>
+
+        <button
+          type="button"
+          class="portal-tab"
+          id="tab-a"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-a"
+          data-tab="a"
+        >
+          <span class="portal-tab__ico" aria-hidden="true">🗓️</span>
+          <span class="portal-tab__txt">時間尺總覽版</span>
+        </button>
+
+        <button
+          type="button"
+          class="portal-tab"
+          id="tab-b"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-b"
+          data-tab="b"
+        >
+          <span class="portal-tab__ico" aria-hidden="true">📸</span>
+          <span class="portal-tab__txt">寫真 Bento 版</span>
+        </button>
+      </nav>
+
+      <div class="portal-actions">
+        <a
+          href="./edition-a/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="portal-ext"
+          id="fullscreenLink"
+          aria-label="在新分頁全螢幕開啟目前版本"
+          hidden
+        >
+          <span class="portal-ext__ico" aria-hidden="true">↗</span>
+          <span class="portal-ext__txt">全螢幕</span>
+        </a>
+      </div>
     </div>
   </header>
 
-  <main id="main" class="main">
-    <div id="loadingBox" class="state-box" role="status" aria-live="polite">
-      <div class="spinner" aria-hidden="true"></div>
-      <p>載入行程中…</p>
-    </div>
-
-    <div id="errorBox" class="state-box" hidden>
-      <p class="state-emoji" aria-hidden="true">🌧️</p>
-      <p id="errorText">暫時讀不到行程資料</p>
-      <button type="button" class="btn btn--primary" id="retryBtn">再試一次</button>
-    </div>
-
-    <!-- VIEW: HOME -->
-    <section id="view-home" class="view" hidden aria-label="12 天行程總覽">
-      <div class="hero">
-        <img src="./images/bg_kanmon.jpg" data-fb="./images/hero_kitakyushu.jpg" alt="關門海峽黃昏風景" class="hero-bg" />
-        <div class="hero-scrim" aria-hidden="true"></div>
-        <div class="hero-inner">
-          <h1 class="hero-title">北九州跨年旅</h1>
-          <p class="hero-dates">12/26 → 1/6 · 12 天 11 夜</p>
+  <main class="portal-main">
+    <!-- TAB 0: HOME PORTAL -->
+    <section
+      id="panel-home"
+      class="portal-home"
+      role="tabpanel"
+      aria-labelledby="tab-home"
+    >
+      <div class="portal-home__wrap">
+        <div class="portal-hero">
+          <img
+            src="./portal-assets/hero_kyushu.webp"
+            alt="北九州冬日水彩風景：福岡、由布院與關門海峽"
+            class="portal-hero__img"
+            width="1208"
+            height="680"
+            decoding="async"
+            fetchpriority="high"
+          />
+          <div class="portal-hero__scrim" aria-hidden="true"></div>
+          <div class="portal-hero__content">
+            <span class="portal-hero__seal" aria-hidden="true">冬 · 2026–27</span>
+            <h1 class="portal-hero__title">北九州跨年旅</h1>
+            <p class="portal-hero__dates">12/26 – 1/6 · 12 天 11 夜</p>
+          </div>
         </div>
-      </div>
 
-      <div class="stat-row" id="statRow" aria-label="旅程數字"></div>
+        <div class="choice-grid">
+          <a href="#a" class="choice-card choice-card--a" data-open-tab="a">
+            <div class="choice-card__media">
+              <img
+                src="./edition-a/images/bg_kanmon.jpg"
+                alt="時間尺總覽版預覽：關門海峽黃昏風景"
+                class="choice-card__img"
+                width="1200"
+                height="675"
+                decoding="async"
+              />
+              <div class="choice-card__scrim" aria-hidden="true"></div>
+              <span class="choice-badge choice-badge--a">版本 A · 原本網頁</span>
+            </div>
+            <div class="choice-card__body">
+              <h2 class="choice-card__title">
+                <span aria-hidden="true">🗓️</span>
+                <span>時間尺總覽版</span>
+              </h2>
+              <div class="choice-pills" aria-label="版本特色">
+                <span class="choice-pill">🗺️ 路線地圖</span>
+                <span class="choice-pill">🕒 每日時間尺</span>
+                <span class="choice-pill">📅 12天月曆</span>
+              </div>
+              <span class="choice-cta choice-cta--a">
+                <span>開啟這個分頁</span>
+                <span class="choice-cta__arrow" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
 
-      <div class="home-cols">
-      <section class="panel" aria-labelledby="mapTitle">
-        <div class="panel-head">
-          <h2 class="panel-title" id="mapTitle">🗺️ 路線地圖</h2>
-          <span class="panel-hint">彩色線＝我們移動的路線</span>
+          <a href="#b" class="choice-card choice-card--b" data-open-tab="b">
+            <div class="choice-card__media">
+              <img
+                src="./portal-assets/region_yufuin.webp"
+                alt="寫真 Bento 版預覽：由布院冬霧水彩風景"
+                class="choice-card__img"
+                width="1200"
+                height="520"
+                decoding="async"
+              />
+              <div class="choice-card__scrim" aria-hidden="true"></div>
+              <span class="choice-badge choice-badge--b">版本 B · 新版寫真</span>
+            </div>
+            <div class="choice-card__body">
+              <h2 class="choice-card__title">
+                <span aria-hidden="true">📸</span>
+                <span>寫真 Bento 版</span>
+              </h2>
+              <div class="choice-pills" aria-label="版本特色">
+                <span class="choice-pill">📸 95張實拍</span>
+                <span class="choice-pill">🎬 影片直達</span>
+                <span class="choice-pill">🎍 跨年圖解</span>
+              </div>
+              <span class="choice-cta choice-cta--b">
+                <span>開啟這個分頁</span>
+                <span class="choice-cta__arrow" aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
         </div>
-        <div class="map-box" id="tripMap"></div>
-        <div class="legend" aria-label="住宿區域顏色">
-          <span class="legend-item"><i class="ldot ldot--hakata"></i>博多</span>
-          <span class="legend-item"><i class="ldot ldot--yufuin"></i>由布院</span>
-          <span class="legend-item"><i class="ldot ldot--mojiko"></i>小倉門司</span>
-          <span class="legend-item"><i class="ldot ldot--kanmon"></i>機場海峽</span>
-        </div>
-      </section>
-
-      <section class="panel panel--flush" aria-labelledby="gridTitle">
-        <div class="panel-head">
-          <h2 class="panel-title" id="gridTitle">📅 12 天</h2>
-          <span class="panel-hint"><span class="src-dot src-dot--user"></span>我的 <span class="src-dot src-dot--ai"></span>AI推薦</span>
-        </div>
-        <div class="day-grid" id="dayGrid"></div>
-      </section>
       </div>
     </section>
 
-    <!-- VIEW: DAY -->
-    <section id="view-day" class="view" hidden aria-label="單日行程">
-      <div class="day-nav-bar">
-        <button type="button" class="chip-btn" id="backHomeBtn">← 總覽</button>
-        <div class="day-switcher">
-          <button type="button" class="icon-btn icon-btn--sm" id="prevDayTop" aria-label="上一天">‹</button>
-          <span class="day-indicator" id="dayIndicator">D1</span>
-          <button type="button" class="icon-btn icon-btn--sm" id="nextDayTop" aria-label="下一天">›</button>
-        </div>
+    <!-- TAB 1: EDITION A (ORIGINAL GITHUB SITE) -->
+    <section
+      id="panel-a"
+      class="portal-frame-panel is-inactive"
+      role="tabpanel"
+      aria-labelledby="tab-a"
+      aria-hidden="true"
+      inert
+    >
+      <div class="frame-loader" id="loader-a" aria-live="polite">
+        <div class="frame-spinner" aria-hidden="true"></div>
+        <span>載入時間尺總覽版…</span>
       </div>
-
-      <div class="day-head" id="dayHero"></div>
-
-      <section class="panel panel--tight" aria-label="今日時間尺">
-        <div class="panel-head">
-          <h2 class="panel-title panel-title--sm">🕒 今天的節奏</h2>
-        </div>
-        <div class="clock-box" id="dayClock"></div>
-      </section>
-
-      <ol class="tl" id="dayTimeline" aria-label="行程列表"></ol>
-
-      <div class="day-footer-nav">
-        <button type="button" class="btn btn--ghost" id="prevDayBottom">‹ 上一天</button>
-        <button type="button" class="btn btn--primary" id="nextDayBottom">下一天 ›</button>
-      </div>
+      <iframe
+        id="frame-a"
+        class="portal-iframe"
+        title="北九州跨年旅 — 時間尺總覽版（版本 A）"
+        data-src="./edition-a/index.html"
+      ></iframe>
     </section>
 
-    <!-- VIEW: ALERTS -->
-    <section id="view-alerts" class="view" hidden aria-label="重要注意">
-      <div class="page-head">
-        <h2 class="page-title">⚠️ 過年注意</h2>
-        <div class="sev-legend" id="sevLegend"></div>
+    <!-- TAB 2: EDITION B (NEW PHOTO BENTO V2 SITE) -->
+    <section
+      id="panel-b"
+      class="portal-frame-panel is-inactive"
+      role="tabpanel"
+      aria-labelledby="tab-b"
+      aria-hidden="true"
+      inert
+    >
+      <div class="frame-loader" id="loader-b" aria-live="polite">
+        <div class="frame-spinner" aria-hidden="true"></div>
+        <span>載入寫真 Bento 版…</span>
       </div>
-      <ol class="alert-tl" id="alertCards"></ol>
-      <div class="page-head page-head--mt">
-        <h2 class="page-title">📌 先預約</h2>
-      </div>
-      <div class="tile-grid" id="reserveCards"></div>
-    </section>
-
-    <!-- VIEW: TICKETS -->
-    <section id="view-tickets" class="view" hidden aria-label="機票與住宿">
-      <div class="page-head page-head--row">
-        <h2 class="page-title">🎫 機票住宿</h2>
-        <button type="button" class="privacy-toggle" id="privacyBtn" aria-pressed="true">
-          <span class="privacy-emoji" id="privacyEmoji" aria-hidden="true">🙈</span>
-          <span id="privacyBtnText">代號已隱藏</span>
-        </button>
-      </div>
-
-      <h3 class="sub-title">✈️ 航班</h3>
-      <div class="pass-stack" id="flightCards"></div>
-
-      <h3 class="sub-title">🏨 住宿 · 11 晚</h3>
-      <div class="stay-bar-box" id="stayBar"></div>
-      <div class="stay-list" id="stayCards"></div>
-
-      <h3 class="sub-title">🚆 交通</h3>
-      <div id="passCards" class="route-list"></div>
+      <iframe
+        id="frame-b"
+        class="portal-iframe"
+        title="北九州跨年旅 — 寫真 Bento 版（版本 B）"
+        data-src="./edition-b/index.html"
+      ></iframe>
     </section>
   </main>
 
-  <nav class="bottom-nav" aria-label="主要導覽">
-    <button type="button" class="bnav-btn is-active" data-nav="home" id="bnav-home">
-      <span class="bnav-icon" aria-hidden="true">🗓️</span>
-      <span class="bnav-label">行程</span>
-    </button>
-    <button type="button" class="bnav-btn" data-nav="alerts" id="bnav-alerts">
-      <span class="bnav-icon" aria-hidden="true">⚠️</span>
-      <span class="bnav-label">注意</span>
-      <span class="bnav-badge" id="alertBadge" hidden>0</span>
-    </button>
-    <button type="button" class="bnav-btn" data-nav="tickets" id="bnav-tickets">
-      <span class="bnav-icon" aria-hidden="true">🎫</span>
-      <span class="bnav-label">機票住宿</span>
-    </button>
-  </nav>
-
-  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <div class="sheet-head">
-      <h2 class="sheet-title" id="sheetTitle">詳情</h2>
-      <button type="button" class="icon-btn icon-btn--sm" id="sheetClose" aria-label="關閉">✕</button>
-    </div>
-    <div class="sheet-body" id="sheetBody"></div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-  <script src="./diagrams.js?v=6" defer></script>
-  <script src="./app.js?v=6" defer></script>
+  <script src="./portal.js" defer></script>
 </body>
 </html>
