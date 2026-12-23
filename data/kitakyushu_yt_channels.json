@@ -1,0 +1,750 @@
+{
+  "description": "面向台灣旅客的北九州跨年（2026/12/26–2027/01/06）與日本旅遊 YouTube 追蹤頻道清單。保留原始 yt_channels.json 30 個基準頻道（is_new: false），並透過 YouTube Data API v3 與 Brave Search 擴充 19 個經過 channels.list 實測驗證的北九州／福岡／由布院／小倉／門司港高質感頻道（15 個繁中創作者＋4 個日本在地攻略頻道，is_new: true）。",
+  "updated": "2026-12-23",
+  "base_count": 30,
+  "new_count": 19,
+  "total_count": 49,
+  "items": [
+    {
+      "channel_id": "UC6ZHLoydvIPevb_A5M88L4A",
+      "handle": "@daddy.iam.9999",
+      "name": "我是老爸,我不要當爸!",
+      "focus": "日本・跨國旅遊與開箱",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 818000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC6ZHLoydvIPevb_A5M88L4A"
+    },
+    {
+      "channel_id": "UC2Hw82qThyja9Y51K1YzhvQ",
+      "handle": "@yuniquecc",
+      "name": "瓶顆旅居日本中",
+      "focus": "日本在地生活與旅遊攻略",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "kyushu"
+      ],
+      "subscribers": 183000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC2Hw82qThyja9Y51K1YzhvQ"
+    },
+    {
+      "channel_id": "UC4pDkJ8bTshNWGWBJ-hTXJA",
+      "handle": "@sandybooku",
+      "name": "山步五時",
+      "focus": "日本自由行與步調路線",
+      "region_tags": [
+        "fukuoka",
+        "aso",
+        "kyushu"
+      ],
+      "subscribers": 125000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC4pDkJ8bTshNWGWBJ-hTXJA"
+    },
+    {
+      "channel_id": "UCIWytKyUs4w49CjZKz8oTWQ",
+      "handle": "@joyjphub",
+      "name": "樂郵日本 JoyJPHub",
+      "focus": "日本最新情報與攻略",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "tenjin",
+        "yufuin",
+        "newyear",
+        "kyushu"
+      ],
+      "subscribers": 81600,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCIWytKyUs4w49CjZKz8oTWQ"
+    },
+    {
+      "channel_id": "UCvWNmbI_Pr07S5LeLmaZhjw",
+      "handle": "@mayuki1717",
+      "name": "麻優姬 Mayuki 日本搞笑攻略",
+      "focus": "日本自由行實測與避坑",
+      "region_tags": [
+        "newyear",
+        "japan-general"
+      ],
+      "subscribers": 68800,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCvWNmbI_Pr07S5LeLmaZhjw"
+    },
+    {
+      "channel_id": "UC2RLsONIDUONQ8R_2xdZlRw",
+      "handle": "@carriejapan",
+      "name": "Carrie日本滑雪生活",
+      "focus": "日本滑雪・冬季雪場實況",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 55500,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC2RLsONIDUONQ8R_2xdZlRw"
+    },
+    {
+      "channel_id": "UC4vFXkomSZPi1v0qwq4-OHQ",
+      "handle": "@jp-trip",
+      "name": "日旅攻略王",
+      "focus": "日本交通・制度・實用攻略",
+      "region_tags": [
+        "newyear",
+        "japan-general"
+      ],
+      "subscribers": 52200,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC4vFXkomSZPi1v0qwq4-OHQ"
+    },
+    {
+      "channel_id": "UCq_2MRFrdIS3-AHuY40oC-w",
+      "handle": "@christojapan",
+      "name": "Chris To Japan",
+      "focus": "日本深度旅遊與在地開箱",
+      "region_tags": [
+        "fukuoka",
+        "dazaifu",
+        "takachiho",
+        "kyushu"
+      ],
+      "subscribers": 46000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCq_2MRFrdIS3-AHuY40oC-w"
+    },
+    {
+      "channel_id": "UCaea4kVPO4hTtus8t6PE3ig",
+      "handle": "@kokoni_okinawa",
+      "name": "玩轉沖繩 Kokoni_Okinawa",
+      "focus": "日本沖繩在地攻略",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 38600,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCaea4kVPO4hTtus8t6PE3ig"
+    },
+    {
+      "channel_id": "UCCA4JUV8aqHsx0vpvzvPdsw",
+      "handle": "@osaka_reunion_official",
+      "name": "大阪同學會",
+      "focus": "日本關西大阪京都實測",
+      "region_tags": [
+        "fukuoka",
+        "newyear",
+        "kansai"
+      ],
+      "subscribers": 35600,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCCA4JUV8aqHsx0vpvzvPdsw"
+    },
+    {
+      "channel_id": "UCQYtPx8eAiibthaLFwSPIxg",
+      "handle": "@pdokamatser",
+      "name": "沖繩彭大旅遊萬事通",
+      "focus": "日本沖繩自駕與即時資訊",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 9110,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCQYtPx8eAiibthaLFwSPIxg"
+    },
+    {
+      "channel_id": "UC_XDTisOGFdyArpq8uIAjsA",
+      "handle": "@japansnowlover9770",
+      "name": "Japan Snow Lover 日本滑雪好友營",
+      "focus": "日本滑雪雪場實況",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 8250,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC_XDTisOGFdyArpq8uIAjsA"
+    },
+    {
+      "channel_id": "UCO5bHUOujw0SpAQJQRCGT5A",
+      "handle": "@iski3143",
+      "name": "iSKI滑雪俱樂部",
+      "focus": "日本滑雪與雪具防寒",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 1930,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCO5bHUOujw0SpAQJQRCGT5A"
+    },
+    {
+      "channel_id": "UCFgeQsbI8QPJmAEyPIZjfhw",
+      "handle": "@woeiluenjp",
+      "name": "大倫老師 日本代購教學 日本批貨",
+      "focus": "日本購物・藥妝・免稅實務",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 4960,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCFgeQsbI8QPJmAEyPIZjfhw"
+    },
+    {
+      "channel_id": "UC-m2TygdGMQIGdY5t8pueDQ",
+      "handle": "@gogorentacar",
+      "name": "GO!GO!TOUR 帶你玩遍日本",
+      "focus": "日本自駕與區域行程",
+      "region_tags": [
+        "takachiho",
+        "kyushu"
+      ],
+      "subscribers": 1380,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC-m2TygdGMQIGdY5t8pueDQ"
+    },
+    {
+      "channel_id": "UCUy9poB55U4SCqM8AOVZ2VQ",
+      "handle": "@yukasvlog550",
+      "name": "Yuka旅日記",
+      "focus": "日本東京與近郊旅遊",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 1920,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCUy9poB55U4SCqM8AOVZ2VQ"
+    },
+    {
+      "channel_id": "UCtTa6tMTtcs-L1HnV7qL5_A",
+      "handle": "@travelwalkkari",
+      "name": "Travel Walk Kari",
+      "focus": "日本旅遊與步行探索",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 22800,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCtTa6tMTtcs-L1HnV7qL5_A"
+    },
+    {
+      "channel_id": "UCxIJ28_x2z2jQxOilgE5lYA",
+      "handle": "@wetour",
+      "name": "微途WeTour",
+      "focus": "日本・亞洲旅遊實測",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 74600,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCxIJ28_x2z2jQxOilgE5lYA"
+    },
+    {
+      "channel_id": "UCNsidkYpIAQ4QaufptQBPHQ",
+      "handle": "@weathernews",
+      "name": "ウェザーニュース",
+      "focus": "日本氣象・寒流・降雪與天災快報",
+      "region_tags": [
+        "weather",
+        "fukuoka",
+        "newyear",
+        "japan-general"
+      ],
+      "subscribers": 1700000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCNsidkYpIAQ4QaufptQBPHQ"
+    },
+    {
+      "channel_id": "UCoQBJMzcwmXrRSHBFAlTsIw",
+      "handle": "@fnnnewsch",
+      "name": "FNNプライムオンライン",
+      "focus": "日本社會・交通・旅遊即時新聞",
+      "region_tags": [
+        "news",
+        "newyear",
+        "japan-general"
+      ],
+      "subscribers": 2360000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCoQBJMzcwmXrRSHBFAlTsIw"
+    },
+    {
+      "channel_id": "UCh_CLZDOw7oCtF6e89izGug",
+      "handle": "@otokuboy",
+      "name": "りきお@お得情報・スマホ・セール・福袋",
+      "focus": "日本福袋・超商優惠與消費快訊",
+      "region_tags": [
+        "newyear",
+        "fukubukuro",
+        "hatsuuri"
+      ],
+      "subscribers": 2990,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCh_CLZDOw7oCtF6e89izGug"
+    },
+    {
+      "channel_id": "UCdM6a4_8TQCR03ShAGU8CyQ",
+      "handle": "@newt_travel",
+      "name": "NEWT（ニュート）公式",
+      "focus": "日本旅遊官方情報與新景點",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 64300,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCdM6a4_8TQCR03ShAGU8CyQ"
+    },
+    {
+      "channel_id": "UCaT01FqK7SuPyqR8d2gvuiQ",
+      "handle": "@pokemeng",
+      "name": "寶可孟の理財大作戰",
+      "focus": "旅日刷卡・貴賓室・換匯回饋",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 57700,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCaT01FqK7SuPyqR8d2gvuiQ"
+    },
+    {
+      "channel_id": "UCOwrfd5I1P90Sgf8CzeYJ3g",
+      "handle": "@ethanbai",
+      "name": "小白Ethan",
+      "focus": "海外消費信用卡・旅日支付回饋",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 57500,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCOwrfd5I1P90Sgf8CzeYJ3g"
+    },
+    {
+      "channel_id": "UCY7cmiiZdfLFw1w048_9aIQ",
+      "handle": "@pomelo9495",
+      "name": "三歲半 Three Age Half",
+      "focus": "台日旅遊與跨區自由行",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 59900,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCY7cmiiZdfLFw1w048_9aIQ"
+    },
+    {
+      "channel_id": "UCtK9Qs5-NpeF4a1DZGWRqqQ",
+      "handle": "@sophieediary",
+      "name": "蘇菲日記",
+      "focus": "港澳・日韓快閃實拍",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 4730,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCtK9Qs5-NpeF4a1DZGWRqqQ"
+    },
+    {
+      "channel_id": "UCGgYj84YjUYKweIPHCNnzCQ",
+      "handle": "@rogerwu",
+      "name": "胡慧冲遊泰國",
+      "focus": "泰國曼谷最新現場情報",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 261000,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCGgYj84YjUYKweIPHCNnzCQ"
+    },
+    {
+      "channel_id": "UCwwFS7lh0bGwZWqNrN9YJvg",
+      "handle": "@流浪曼谷60天",
+      "name": "流浪曼谷60天",
+      "focus": "泰國曼谷自由行實測",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 20500,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCwwFS7lh0bGwZWqNrN9YJvg"
+    },
+    {
+      "channel_id": "UCIFv6EIxYxVczlJ1ayHzqXg",
+      "handle": "@kfuncouple",
+      "name": "KFunCouple",
+      "focus": "韓國首爾・釜山旅遊實測",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "tenjin",
+        "ohori",
+        "kyushu"
+      ],
+      "subscribers": 53400,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UCIFv6EIxYxVczlJ1ayHzqXg"
+    },
+    {
+      "channel_id": "UC9DjIldTTSLw_vAqG686rqQ",
+      "handle": "@taiwanwanderer",
+      "name": "Taiwan Wanderer 台灣亂流散步",
+      "focus": "台灣國旅與城市散步",
+      "region_tags": [
+        "japan-general"
+      ],
+      "subscribers": 93600,
+      "is_new": false,
+      "channel_url": "https://www.youtube.com/channel/UC9DjIldTTSLw_vAqG686rqQ"
+    },
+    {
+      "channel_id": "UCIUC7wztg8pk6fqmxWU2AIw",
+      "handle": "@fukuokakong",
+      "name": "身在福岡不知福",
+      "focus": "福岡在地生活實測、高千穗博多一日團評測、親子與情侶去處（繁中）",
+      "region_tags": [
+        "fukuoka",
+        "takachiho",
+        "aso",
+        "kyushu"
+      ],
+      "subscribers": 58400,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCIUC7wztg8pk6fqmxWU2AIw",
+      "lang": "zh-HK/TW",
+      "sample_video_id": "bhOv7wvksXw",
+      "sample_video_url": "https://youtu.be/bhOv7wvksXw"
+    },
+    {
+      "channel_id": "UCSML6mz4DASGSPpzn1k-8hA",
+      "handle": "@heard_travel",
+      "name": "看的到、聽說的",
+      "focus": "北九州交通票券攻略、柳川太宰府、高千穗峽、小倉門司港實拍（繁中・台灣）",
+      "region_tags": [
+        "kitakyushu",
+        "kokura",
+        "mojiko",
+        "yanagawa",
+        "dazaifu",
+        "takachiho",
+        "kyushu"
+      ],
+      "subscribers": 143000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCSML6mz4DASGSPpzn1k-8hA",
+      "lang": "zh-TW",
+      "sample_video_id": "1qvvXn5M1v8",
+      "sample_video_url": "https://youtu.be/1qvvXn5M1v8"
+    },
+    {
+      "channel_id": "UCVn2ze37UlbTRG_QkDVfktQ",
+      "handle": "@askdaoyukao",
+      "name": "Ask Dao Yu Kao 請問導遊高",
+      "focus": "高密度行程與美食實測：福岡13間美食、柳川太宰府套票、小倉門司港皿倉山（繁中・台灣）",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "yanagawa",
+        "dazaifu",
+        "kokura",
+        "mojiko",
+        "sarakura"
+      ],
+      "subscribers": 64700,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCVn2ze37UlbTRG_QkDVfktQ",
+      "lang": "zh-TW",
+      "sample_video_id": "Fpuj35zX8Cs",
+      "sample_video_url": "https://youtu.be/Fpuj35zX8Cs"
+    },
+    {
+      "channel_id": "UCBi0GXlWeYlQrb6sVl2rlVg",
+      "handle": "@merryjourney",
+      "name": "醉旅宿 Merry Journey",
+      "focus": "九州交通懶人包與北九州一日遊（小倉、門司港、唐戶市場）（繁中・台灣）",
+      "region_tags": [
+        "fukuoka",
+        "kitakyushu",
+        "kokura",
+        "mojiko",
+        "karato",
+        "kyushu"
+      ],
+      "subscribers": 256000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCBi0GXlWeYlQrb6sVl2rlVg",
+      "lang": "zh-TW",
+      "sample_video_id": "2GU-jQCnJ-4",
+      "sample_video_url": "https://youtu.be/2GU-jQCnJ-4"
+    },
+    {
+      "channel_id": "UCO9wEDPMwTC1BXJRaOSarjg",
+      "handle": "@christywuwu",
+      "name": "心甜 Christy",
+      "focus": "高質感旅遊Vlog：門司港、下關唐戶市場、皿倉山百億夜景（繁中・台灣）",
+      "region_tags": [
+        "fukuoka",
+        "mojiko",
+        "shimonoseki",
+        "karato",
+        "sarakura",
+        "kokura"
+      ],
+      "subscribers": 220000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCO9wEDPMwTC1BXJRaOSarjg",
+      "lang": "zh-TW",
+      "sample_video_id": "bIaikiot4d8",
+      "sample_video_url": "https://youtu.be/bIaikiot4d8"
+    },
+    {
+      "channel_id": "UCMi3ZxCiMmgQICd18HNS5iQ",
+      "handle": "@日本曼生活",
+      "name": "日本曼生活",
+      "focus": "旅日台灣人視角：福岡博多美食、太宰府、由布院冬季爆吃自由行（繁中・台灣）",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "dazaifu",
+        "yufuin",
+        "kinrin"
+      ],
+      "subscribers": 155000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCMi3ZxCiMmgQICd18HNS5iQ",
+      "lang": "zh-TW",
+      "sample_video_id": "pETSdzVirbk",
+      "sample_video_url": "https://youtu.be/pETSdzVirbk"
+    },
+    {
+      "channel_id": "UCcj1Njtw8jntZ5-HFxBQVPQ",
+      "handle": "@snowbluehk",
+      "name": "Snowblue 雪藍",
+      "focus": "福岡8天行程住宿交通、柳川、由布院之森與界星野溫泉系列（繁中・香港）",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "yanagawa",
+        "yufuin",
+        "kyushu"
+      ],
+      "subscribers": 77700,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCcj1Njtw8jntZ5-HFxBQVPQ",
+      "lang": "zh-HK",
+      "sample_video_id": "o2PVQqJ8Zu0",
+      "sample_video_url": "https://youtu.be/o2PVQqJ8Zu0"
+    },
+    {
+      "channel_id": "UCFXWZX6JgH2unZBmgv5ydzQ",
+      "handle": "@hksiuwong",
+      "name": "小旺士多 siuwong",
+      "focus": "由布院美食與六花溫泉、門司港小倉唐戶市場田舍庵鰻魚飯（繁中・香港）",
+      "region_tags": [
+        "yufuin",
+        "mojiko",
+        "kokura",
+        "karato",
+        "fukuoka"
+      ],
+      "subscribers": 96000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCFXWZX6JgH2unZBmgv5ydzQ",
+      "lang": "zh-HK",
+      "sample_video_id": "21vM6_kaALg",
+      "sample_video_url": "https://youtu.be/21vM6_kaALg"
+    },
+    {
+      "channel_id": "UCrnxtN_P0-MTyssiu4xLG_w",
+      "handle": "@angelamiuz",
+      "name": "ANGELAMIUZ",
+      "focus": "2026由布院一日遊（由布院之森、金鱗湖、吉卜力小店與小吃）（繁中・香港）",
+      "region_tags": [
+        "yufuin",
+        "kinrin",
+        "fukuoka"
+      ],
+      "subscribers": 85700,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCrnxtN_P0-MTyssiu4xLG_w",
+      "lang": "zh-HK",
+      "sample_video_id": "_xvK-f0fEZg",
+      "sample_video_url": "https://youtu.be/_xvK-f0fEZg"
+    },
+    {
+      "channel_id": "UCOI5JDEGupfDv5whYzlthPQ",
+      "handle": "@lesterhuang1991",
+      "name": "Lester 萊斯特",
+      "focus": "2026福岡獨旅博多＋福岡塔散策、小倉門司港皿倉山唐戶市場全攻略（繁中・台灣）",
+      "region_tags": [
+        "fukuoka",
+        "hakata",
+        "kokura",
+        "mojiko",
+        "karato",
+        "sarakura"
+      ],
+      "subscribers": 63000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCOI5JDEGupfDv5whYzlthPQ",
+      "lang": "zh-TW",
+      "sample_video_id": "zUg9WK3LjVw",
+      "sample_video_url": "https://youtu.be/zUg9WK3LjVw"
+    },
+    {
+      "channel_id": "UCmGn4rk7yEBRR-bi9Fo2ypw",
+      "handle": "@yumekojapantravel",
+      "name": "日本福岡女孩Yumeko Japan Travel",
+      "focus": "福岡在地女孩夢子：日本跨年／住吉神社初詣／福袋實測與福岡旅遊（繁中）",
+      "region_tags": [
+        "fukuoka",
+        "newyear",
+        "hatsuuri",
+        "fukubukuro"
+      ],
+      "subscribers": 97900,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCmGn4rk7yEBRR-bi9Fo2ypw",
+      "lang": "zh-TW",
+      "sample_video_id": "Te3meMzxYIM",
+      "sample_video_url": "https://youtu.be/Te3meMzxYIM"
+    },
+    {
+      "channel_id": "UCAXy1ipiZ3FW2SGfrP83PxQ",
+      "handle": "@matsuisaninjapan",
+      "name": "瑪茲一 Matsui",
+      "focus": "台日混血創作者：北九州小倉深度一日遊、日本新年連休現場實況（繁中）",
+      "region_tags": [
+        "kokura",
+        "kitakyushu",
+        "newyear"
+      ],
+      "subscribers": 330000,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCAXy1ipiZ3FW2SGfrP83PxQ",
+      "lang": "zh-TW",
+      "sample_video_id": "KDzcY06_MDc",
+      "sample_video_url": "https://youtu.be/KDzcY06_MDc"
+    },
+    {
+      "channel_id": "UCvIIkL-4MKfSuF_6EMXEBIg",
+      "handle": "@meow_rabbit",
+      "name": "喵兔自由行Meow&Rabbit",
+      "focus": "福岡・北九州慢遊系列：柳川太宰府、由布院、門司港下關唐戶市場（繁中・香港）",
+      "region_tags": [
+        "fukuoka",
+        "yanagawa",
+        "dazaifu",
+        "yufuin",
+        "mojiko",
+        "karato"
+      ],
+      "subscribers": 19700,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCvIIkL-4MKfSuF_6EMXEBIg",
+      "lang": "zh-HK",
+      "sample_video_id": "u7fZDjK-k4Q",
+      "sample_video_url": "https://youtu.be/u7fZDjK-k4Q"
+    },
+    {
+      "channel_id": "UCXOimqnpGt1cqgXqey1PvlA",
+      "handle": "@belle.elliot.go.around",
+      "name": "B & E Life 貝艾生活",
+      "focus": "北九州福岡自由行：由布院之森、小倉城、門司港燒咖哩與鐵道紀念館（繁中）",
+      "region_tags": [
+        "fukuoka",
+        "yufuin",
+        "kokura",
+        "mojiko"
+      ],
+      "subscribers": 16200,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCXOimqnpGt1cqgXqey1PvlA",
+      "lang": "zh-TW",
+      "sample_video_id": "OKZHVNCEQmQ",
+      "sample_video_url": "https://youtu.be/OKZHVNCEQmQ"
+    },
+    {
+      "channel_id": "UCaT2Wxpk15Jp9PeXnaNjteA",
+      "handle": "@eat_allen",
+      "name": "旅倫☀️",
+      "focus": "2026最新福岡大濠公園散策美食咖啡＋北九州門司港小倉皿倉山一日遊（繁中）",
+      "region_tags": [
+        "fukuoka",
+        "ohori",
+        "mojiko",
+        "kokura",
+        "sarakura",
+        "kitakyushu"
+      ],
+      "subscribers": 6850,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCaT2Wxpk15Jp9PeXnaNjteA",
+      "lang": "zh-TW",
+      "sample_video_id": "354RvxAYpYc",
+      "sample_video_url": "https://youtu.be/354RvxAYpYc"
+    },
+    {
+      "channel_id": "UCKqgSydRIzfyaTWX92ka31A",
+      "handle": "@kitakyushuwalker",
+      "name": "KITAKYUSHU WALKER",
+      "focus": "北九州在地步行實拍頻道：2026元旦 THE OUTLETS 北九州初賣實況與北九州情報（日文）",
+      "region_tags": [
+        "kitakyushu",
+        "kokura",
+        "newyear",
+        "hatsuuri"
+      ],
+      "subscribers": 9340,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCKqgSydRIzfyaTWX92ka31A",
+      "lang": "ja",
+      "sample_video_id": "t_Rpum9uR08",
+      "sample_video_url": "https://youtu.be/t_Rpum9uR08"
+    },
+    {
+      "channel_id": "UCit3pUD8peDguvzJqL0-2dw",
+      "handle": "@misomiso-kitakyushu",
+      "name": "ミソ次は北九州がお好き / 北九州グルメ、食べ歩き",
+      "focus": "北九州在地吃貨專精：門司港懷舊散步美食10選與北九州在地小吃（日文）",
+      "region_tags": [
+        "kitakyushu",
+        "mojiko",
+        "kokura"
+      ],
+      "subscribers": 2160,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCit3pUD8peDguvzJqL0-2dw",
+      "lang": "ja",
+      "sample_video_id": "Cq86MKAFY08",
+      "sample_video_url": "https://youtu.be/Cq86MKAFY08"
+    },
+    {
+      "channel_id": "UCaDrXERuuN7QakKR7FMXJCQ",
+      "handle": "@hodoyoitabi",
+      "name": "ほどよい旅",
+      "focus": "免自駕省體力路線規劃：小倉一日遊モデルコース與福岡在地美食（日文）",
+      "region_tags": [
+        "kokura",
+        "kitakyushu",
+        "fukuoka"
+      ],
+      "subscribers": 6100,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UCaDrXERuuN7QakKR7FMXJCQ",
+      "lang": "ja",
+      "sample_video_id": "iRy5NI0SLJs",
+      "sample_video_url": "https://youtu.be/iRy5NI0SLJs"
+    },
+    {
+      "channel_id": "UC5yEC3LoHOFz21-UOKHFwrA",
+      "handle": "@fukuoka_chan",
+      "name": "福岡ちゃん",
+      "focus": "福岡在住創作者：旅遊書沒寫的深度福岡・九州美食與景點情報（日文）",
+      "region_tags": [
+        "fukuoka",
+        "kyushu"
+      ],
+      "subscribers": 8320,
+      "is_new": true,
+      "channel_url": "https://www.youtube.com/channel/UC5yEC3LoHOFz21-UOKHFwrA",
+      "lang": "ja"
+    }
+  ]
+}

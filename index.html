@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>北九州跨年旅 · 2026–27</title>
+  <meta name="description" content="2026.12.26 – 2027.01.06 北九州跨年 12 天：圖片導覽、一點就懂的行程與防跑空提醒。" />
+  <meta property="og:title" content="北九州跨年旅 · 2026–27" />
+  <meta property="og:description" content="12 天 11 夜北九州跨年旅遊指南，簡單好懂、手機優先。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./images/bg_kanmon.jpg" />
+  <meta name="theme-color" content="#FAF7F1" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A4452C'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23FFFDF9' stroke-opacity='0.5' stroke-width='2.5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='700' fill='%23FFFDF9'%3E%E5%86%AC%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
+</head>
+<body>
+  <a href="#main" class="skip-link">跳至內容</a>
+
+  <!-- Minimal Sticky Top Bar -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left" id="topbarLeft">
+        <button type="button" class="topbar-brand" id="brandBtn" aria-label="回到首頁">
+          <span class="seal" aria-hidden="true">冬</span>
+          <span class="topbar-title">北九州跨年旅</span>
+        </button>
+      </div>
+      <button type="button" class="more-btn" id="moreMenuBtn" aria-label="更多功能" aria-haspopup="dialog">
+        <span aria-hidden="true">⋯</span>
+        <span class="more-label">更多</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- Loading -->
+    <div id="loadingBox" class="state-box" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>載入行程中…</p>
+    </div>
+
+    <!-- Error -->
+    <div id="errorBox" class="state-box" hidden>
+      <p class="state-emoji" aria-hidden="true">🌧️</p>
+      <p id="errorText">暫時讀不到行程資料</p>
+      <button type="button" class="big-btn big-btn--primary" id="retryBtn">再試一次</button>
+    </div>
+
+    <!-- VIEW: HOME (12 Big Photo Day Cards + JR Route Line) -->
+    <section id="view-home" class="view" hidden aria-label="12 天行程總覽">
+      <div class="hero">
+        <img
+          src="./images/bg_kanmon.jpg"
+          data-fb="./images/hero_kitakyushu.jpg"
+          alt="關門海峽黃昏風景"
+          class="hero-bg"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="countdown-pill" id="countdownPill">倒數中…</div>
+          <h1 class="hero-title">北九州跨年旅</h1>
+          <p class="hero-dates">2026/12/26 — 2027/1/6 · 12 天 11 夜</p>
+        </div>
+      </div>
+
+      <div class="route-list-wrap">
+        <div class="legend-strip" aria-label="區域顏色說明">
+          <span class="legend-dot-item"><i class="ldot ldot--hakata"></i>博多</span>
+          <span class="legend-dot-item"><i class="ldot ldot--yufuin"></i>由布院</span>
+          <span class="legend-dot-item"><i class="ldot ldot--mojiko"></i>小倉門司</span>
+          <span class="legend-dot-item"><i class="ldot ldot--kanmon"></i>機場海峽</span>
+        </div>
+        <div class="jr-day-list" id="jrDayList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW: DAY DETAIL (Photo Header + Vertical Visual Timeline) -->
+    <section id="view-day" class="view" hidden aria-label="單日行程">
+      <div class="day-nav-bar">
+        <button type="button" class="back-home-btn" id="backHomeBtn">← 回首頁</button>
+        <div class="day-switcher">
+          <button type="button" class="day-arrow-btn" id="prevDayTop" aria-label="上一天">‹</button>
+          <span class="day-indicator" id="dayIndicator">D1</span>
+          <button type="button" class="day-arrow-btn" id="nextDayTop" aria-label="下一天">›</button>
+        </div>
+      </div>
+
+      <div class="day-hero" id="dayHero"></div>
+
+      <div class="day-legend-bar" aria-label="圖示說明">
+        <span>❤️ 我的</span>
+        <span>✨ 推薦</span>
+        <span>💻 工作</span>
+        <span>⚠️ 注意</span>
+      </div>
+
+      <div class="tl-wrap" id="dayTimeline"></div>
+
+      <div class="day-footer-nav">
+        <button type="button" class="big-btn big-btn--outline" id="prevDayBottom">← 上一天</button>
+        <button type="button" class="big-btn big-btn--primary" id="nextDayBottom">下一天 →</button>
+      </div>
+    </section>
+
+    <!-- VIEW: ALERTS (ny_radar simple visual cards) -->
+    <section id="view-alerts" class="view" hidden aria-label="重要注意">
+      <div class="section-head">
+        <h2 class="section-title">⚠️ 過年重要注意</h2>
+        <p class="section-sub">點一下卡片，看詳細說明與替代方案</p>
+      </div>
+      <div class="alert-grid" id="alertCards"></div>
+      <div class="section-head section-head--mt">
+        <h2 class="section-title">📌 必先預約</h2>
+      </div>
+      <div class="alert-grid" id="reserveCards"></div>
+    </section>
+
+    <!-- VIEW: TICKETS (Flights + Stays + Passes, privacy hidden by default) -->
+    <section id="view-tickets" class="view" hidden aria-label="機票與住宿">
+      <div class="section-head">
+        <h2 class="section-title">🎫 機票與住宿</h2>
+      </div>
+
+      <button type="button" class="privacy-big-btn" id="privacyBtn" aria-pressed="true">
+        <span class="privacy-emoji" id="privacyEmoji" aria-hidden="true">👁️</span>
+        <span id="privacyBtnText">已隱藏訂位代號 · 點我看</span>
+      </button>
+
+      <h3 class="sub-title">✈️ 星悅航空來回</h3>
+      <div class="ticket-stack" id="flightCards"></div>
+
+      <h3 class="sub-title">🏨 四段住宿</h3>
+      <div class="ticket-stack" id="stayCards"></div>
+
+      <h3 class="sub-title">🚆 交通套票懶人結論</h3>
+      <div id="passCards" class="ticket-stack"></div>
+    </section>
+  </main>
+
+  <!-- Fixed Bottom 3-Button Navigation -->
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <button type="button" class="bnav-btn is-active" data-nav="home" id="bnav-home">
+      <span class="bnav-icon" aria-hidden="true">🗓️</span>
+      <span class="bnav-label">行程</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="alerts" id="bnav-alerts">
+      <span class="bnav-icon" aria-hidden="true">⚠️</span>
+      <span class="bnav-label">注意</span>
+      <span class="bnav-badge" id="alertBadge" hidden>0</span>
+    </button>
+    <button type="button" class="bnav-btn" data-nav="tickets" id="bnav-tickets">
+      <span class="bnav-icon" aria-hidden="true">🎫</span>
+      <span class="bnav-label">機票住宿</span>
+    </button>
+  </nav>
+
+  <!-- Shared Bottom Sheet Drawer -->
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 class="sheet-title" id="sheetTitle">詳情</h2>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./app.js?v=4" defer></script>
+</body>
+</html>
