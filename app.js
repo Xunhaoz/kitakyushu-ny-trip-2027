@@ -9,8 +9,8 @@
     1:  { md: "12/26", emoji: "🛬", label: "抵達",   theme: "kanmon", img: "./images/day01_arrival.jpg",   fb: "./images/hero_kitakyushu.jpg",  tag: "出發" },
     2:  { md: "12/27", emoji: "🚣", label: "柳川",   theme: "hakata", img: "./images/day02_yanagawa.jpg",  fb: "./images/fukuoka_winter.jpg",   tag: "" },
     3:  { md: "12/28", emoji: "💻", label: "博多",   theme: "hakata", img: "./images/day03_wfa.jpg",       fb: "./images/fukuoka_winter.jpg",   tag: "搬家" },
-    4:  { md: "12/29", emoji: "☕", label: "藥院",   theme: "hakata", img: "./images/day03_wfa.jpg",       fb: "./images/fukuoka_winter.jpg",   tag: "" },
-    5:  { md: "12/30", emoji: "🍵", label: "赤坂",   theme: "hakata", img: "./images/day03_wfa.jpg",       fb: "./images/fukuoka_winter.jpg",   tag: "" },
+    4:  { md: "12/29", emoji: "☕", label: "藥院",   theme: "hakata", img: "./images/fukuoka_winter.jpg",  fb: "./images/day03_wfa.jpg",        tag: "" },
+    5:  { md: "12/30", emoji: "🍵", label: "赤坂",   theme: "hakata", img: "./images/spot_ramen.jpg",      fb: "./images/fukuoka_winter.jpg",   tag: "" },
     6:  { md: "12/31", emoji: "🏮", label: "除夕",   theme: "hakata", img: "./images/day06_omisoka.jpg",   fb: "./images/fukuoka_winter.jpg",   tag: "除夕", tagAlert: true },
     7:  { md: "1/1",   emoji: "⛩️", label: "高千穗", theme: "yufuin", img: "./images/day07_takachiho.jpg", fb: "./images/fukuoka_winter.jpg",   tag: "元旦", tagAlert: true },
     8:  { md: "1/2",   emoji: "🛍️", label: "初賣",   theme: "hakata", img: "./images/day08_hatsuuri.jpg",  fb: "./images/fukuoka_winter.jpg",   tag: "初賣", tagAlert: true },
@@ -20,29 +20,32 @@
     12: { md: "1/6",   emoji: "🛫", label: "返台",   theme: "kanmon", img: "./images/day12_departure.jpg", fb: "./images/hero_kitakyushu.jpg",  tag: "返台", tagAlert: true }
   };
 
-  // Keyword -> curated illustration image mapper (checks name_zh + category)
+  // Keyword -> curated illustration image mapper (checks name_zh + category; only true WFA/cafes use day03_wfa.jpg)
   const SPOT_IMAGE_RULES = [
-    [/星悅|7G800|抵達/, "./images/day01_arrival.jpg", "./images/hero_kitakyushu.jpg"],
     [/7G801|晚間餐飲|KKJ.*避雷/, "./images/day12_departure.jpg", "./images/hero_kitakyushu.jpg"],
+    [/7G800/, "./images/day01_arrival.jpg", "./images/hero_kitakyushu.jpg"],
     [/KKJ\s*→|由布院之森|由布院站\s*→\s*大分|柳川沖端|藤崎\s*→\s*天神/, "./images/spot_train.jpg", "./images/hero_kitakyushu.jpg"],
     [/大濠|& LOCALS|FUK COFFEE Parks|福岡市美術館/, "./images/spot_ohori.jpg", "./images/fukuoka_winter.jpg"],
     [/太宰府/, "./images/spot_dazaifu.jpg", "./images/fukuoka_winter.jpg"],
     [/柳川|松月|本吉屋/, "./images/day02_yanagawa.jpg", "./images/fukuoka_winter.jpg"],
     [/牛腸鍋|もつ鍋|華味鳥|前田屋|おおやま/, "./images/spot_motsunabe.jpg", "./images/fukuoka_winter.jpg"],
-    [/拉麵|一幸舍|麵屋兼虎|烏龍麵|葉隱|鉄なべ|屋台/, "./images/spot_ramen.jpg", "./images/fukuoka_winter.jpg"],
+    [/中洲屋台|天神屋台|鳴門|野菜捲|喜水丸|Yorozu/, "./images/fukuoka_winter.jpg", "./images/spot_motsunabe.jpg"],
+    [/拉麵|一幸舍|麵屋兼虎|烏龍麵|葉隱|鉄なべ/, "./images/spot_ramen.jpg", "./images/fukuoka_winter.jpg"],
     [/天安河原|天岩戶/, "./images/spot_amanoiwato.jpg", "./images/fukuoka_winter.jpg"],
     [/上色見熊野座/, "./images/spot_hatsumode.jpg", "./images/fukuoka_winter.jpg"],
     [/高千穗|高千穗天照/, "./images/day07_takachiho.jpg", "./images/fukuoka_winter.jpg"],
     [/除夜|櫛田|住吉|初詣/, "./images/day06_omisoka.jpg", "./images/fukuoka_winter.jpg"],
     [/初賣|初売|PARCO|岩田屋|AMU Plaza|ONE FUKUOKA|運河城|あるあるCity|リバーウォーク/, "./images/day08_hatsuuri.jpg", "./images/fukuoka_winter.jpg"],
-    [/金鱗湖/, "./images/spot_kinrinko.jpg", "./images/yufuin_mist.jpg"],
+    [/金鱗湖|花卉村/, "./images/spot_kinrinko.jpg", "./images/yufuin_mist.jpg"],
     [/秀峰館|溫泉/, "./images/spot_ryokan.jpg", "./images/yufuin_mist.jpg"],
+    [/橡子共和國|鞠智|吉吾|Miffy|史努比/, "./images/yufuin_mist.jpg", "./images/day09_yufuin.jpg"],
+    [/B-speak|Milch|Telato|長壽畑|金賞可樂餅/, "./images/day09_yufuin.jpg", "./images/yufuin_mist.jpg"],
     [/皿倉山|展望室/, "./images/spot_sarakura.jpg", "./images/mojiko_twilight.jpg"],
     [/唐戶市場|春帆樓|壽司|旦過|アミュプラザ小倉|平四郎/, "./images/spot_karato.jpg", "./images/mojiko_twilight.jpg"],
     [/小倉城|TOTO|小倉車站飯店/, "./images/day10_kokura.jpg", "./images/mojiko_twilight.jpg"],
     [/門司港|三井|稅關|關門汽船|海底隧道|日清講和|地ビール/, "./images/day11_mojiko.jpg", "./images/mojiko_twilight.jpg"],
-    [/COFFEE|CAFÉ|カフェ|FUGLEN|manucoffee|Native|星巴克|蔦屋|茶|Yorozu|DACOMECCA|Milch|B-speak|鞠智|Telato|吉吾|長壽畑|Miffy|可樂餅|花卉村|史努比|橡子/, "./images/day03_wfa.jpg", "./images/fukuoka_winter.jpg"],
-    [/入住|退房|搬家/, "./images/day03_wfa.jpg", "./images/fukuoka_winter.jpg"]
+    [/WFA|TJ'S COFFEE|FUGLEN|REC COFFEE|manucoffee|Native Fukuoka|WHITE GLASS|アクセアカフェ|DACOMECCA|蔦屋書店/, "./images/day03_wfa.jpg", "./images/fukuoka_winter.jpg"],
+    [/YOUR NEST|美野島整套|入住|退房|搬家/, "./images/fukuoka_winter.jpg", "./images/day03_wfa.jpg"]
   ];
 
   // Curated ≤6 char spot short names (falls back to automatic smart shortener)
@@ -54,16 +57,16 @@
     [/& LOCALS/, "大濠湖畔茶"],
     [/FUK COFFEE Parks/, "公園咖啡"],
     [/福岡市美術館/, "福岡美術館"],
+    [/退房 YOUR NEST/, "搬家寄行李"],
     [/YOUR NEST/, "藤崎民宿"],
     [/華味鳥/, "博多水炊鍋"],
     [/藤崎\s*→\s*天神/, "去柳川電車"],
     [/松月乘船/, "柳川暖桌船"],
     [/本吉屋/, "元祖鰻魚飯"],
     [/柳川沖端\s*→/, "轉車太宰府"],
-    [/太宰府天滿宮/, "太宰府神社"],
     [/星巴克 太宰府/, "隈研吾星巴"],
+    [/太宰府天滿宮/, "太宰府神社"],
     [/鳴門/, "野菜捲串燒"],
-    [/退房 YOUR NEST/, "搬家寄行李"],
     [/外帶 DACOMECCA/, "買跨年麵包"],
     [/DACOMECCA/, "炭烤麵包店"],
     [/FUGLEN/, "北歐咖啡館"],
@@ -93,7 +96,7 @@
     [/天岩戶/, "天岩戶神社"],
     [/天安河原/, "天安河原"],
     [/おおやま/, "元旦牛腸鍋"],
-    [/AMU Plaza\/博多/, "博多站初賣"],
+    [/AMU Plaza[\/／]博多/, "博多站初賣"],
     [/岩田屋/, "天神百貨逛"],
     [/PARCO/, "PARCO初賣"],
     [/由布院之森/, "由布院特急"],
@@ -137,14 +140,6 @@
     [/アミュプラザ小倉/, "小倉站晚餐"],
     [/北九州機場（KKJ）晚間/, "機場晚餐雷"]
   ];
-
-  const NY_LABEL = {
-    verified_open: { text: "確認有開", cls: "pill--wfa" },
-    holiday_adjusted: { text: "過年調整", cls: "pill--warn" },
-    reservation_required: { text: "建議預約", cls: "pill--logistics" },
-    closed_warning: { text: "休館警訊", cls: "pill--danger" },
-    check_before_go: { text: "再確認", cls: "" }
-  };
 
   const state = {
     trip: null,
@@ -246,7 +241,9 @@
   }
 
   function shortTime(t) {
-    const s = String(t || "").trim();
+    let s = String(t || "").trim();
+    const k = s.lastIndexOf("建議");
+    if (k >= 0 && /\d{1,2}:\d{2}/.test(s.slice(k))) s = s.slice(k);
     const m = s.match(/(\d{1,2}:\d{2})/);
     if (m) return m[1];
     return s.length > 5 ? "彈性" : s || "彈性";
@@ -256,8 +253,13 @@
     if (item.source === "user") return { icon: "❤️", label: "我的行程", cls: "pill--user" };
     if (item.source === "ai") return { icon: "✨", label: "AI 推薦", cls: "pill--ai" };
     if (item.source === "wfa") return { icon: "💻", label: "WFA 工作", cls: "pill--wfa" };
-    const isStay = /住宿|飯店|民宿|入住|退房/.test(`${item.category || ""} ${item.name_zh || ""}`);
-    return { icon: isStay ? "🏨" : "🚆", label: isStay ? "住宿" : "交通", cls: "pill--logistics" };
+    const cat = String(item.category || "").trim();
+    if (/航班/.test(cat)) return { icon: "✈️", label: "航班", cls: "pill--logistics" };
+    if (/住宿|飯店|民宿/.test(cat)) return { icon: "🏨", label: "住宿", cls: "pill--logistics" };
+    if (/交通/.test(cat)) return { icon: "🚆", label: "交通", cls: "pill--logistics" };
+    if (/咖啡|早午餐|美食|餐/.test(cat)) return { icon: "🍽️", label: "餐飲", cls: "pill--logistics" };
+    if (cat) return { icon: /跨年|初詣|神社|祭/.test(cat) ? "🏮" : "📌", label: clip(cat, 6), cls: "pill--logistics" };
+    return { icon: "🚆", label: "交通", cls: "pill--logistics" };
   }
 
   function hasWarning(item) {
@@ -271,10 +273,10 @@
 
   function getItemImage(item, dayNum) {
     const hay = `${item.name_zh || ""} ${item.category || ""}`;
-    for (const [re, jpg, png] of SPOT_IMAGE_RULES) {
+    for (const [re, jpg, fb] of SPOT_IMAGE_RULES) {
       if (re.test(hay)) {
         const dm = DAY_META[dayNum] || DAY_META[1];
-        return { src: jpg, fb: [png, dm.fb, HERO_FALLBACK] };
+        return { src: jpg, fb: [fb, dm.fb, HERO_FALLBACK] };
       }
     }
     const dm = DAY_META[dayNum] || DAY_META[1];
@@ -490,116 +492,261 @@
   }
 
   /* ------------------------------------------------------------------------
-     HOME VIEW: 12 Big Photo Day Cards + JR Route Line
+     Diagram bridge (diagrams.js by @diagram-author) — always guarded
      ------------------------------------------------------------------------ */
-  function renderHome() {
-    updateCountdown();
-    const list = document.getElementById("jrDayList");
-    if (!list || !state.trip) return;
+  function D(name, ...args) {
+    try {
+      const lib = typeof window.Diagrams === "object" && window.Diagrams ? window.Diagrams : null;
+      const fn = lib && lib[name];
+      if (typeof fn !== "function") return "";
+      const out = fn(...args);
+      return typeof out === "string" ? out : "";
+    } catch {
+      return "";
+    }
+  }
 
-    const days = state.trip.days || [];
-    list.innerHTML = days
-      .map((d) => {
-        const meta = DAY_META[d.day_number] || DAY_META[1];
-        const tagHtml = meta.tag
-          ? `<span class="day-card-tag ${meta.tagAlert ? "day-card-tag--alert" : ""}">${esc(meta.tag)}</span>`
-          : "";
-        return `
-          <div class="jr-row">
-            <div class="jr-rail" aria-hidden="true">
-              <div class="jr-line jr-line--top jr-line--${meta.theme}"></div>
-              <div class="jr-station jr-station--${meta.theme}"></div>
-              <div class="jr-line jr-line--bottom jr-line--${meta.theme}"></div>
-            </div>
-            <div class="jr-card-slot">
-              <button type="button" class="day-card" data-open-day="${d.day_number}" aria-label="第 ${d.day_number} 天 ${esc(meta.md)} ${esc(meta.label)}">
-                <div class="day-card-bar day-card-bar--${meta.theme}"></div>
-                ${imgTag(meta.img, [meta.fb, HERO_FALLBACK], `${meta.label} 風景`, "day-card-img", d.day_number > 2)}
-                <div class="day-card-scrim" aria-hidden="true"></div>
-                <div class="day-card-content">
-                  <span class="day-card-label">${esc(meta.md)} ${meta.emoji} ${esc(meta.label)}</span>
-                  ${tagHtml}
-                </div>
-              </button>
-            </div>
-          </div>`;
-      })
-      .join("");
+  const THEME_COLOR = { hakata: "#C89B6D", yufuin: "#6B8F71", mojiko: "#A4452C", kanmon: "#1F3A5F" };
+  const STAY_THEME = { stay_1_fujisaki: "hakata", stay_2_minoshima: "hakata", stay_3_shuhokan: "yufuin", stay_4_kokura_station: "mojiko" };
+  const STAY_SHORT = { stay_1_fujisaki: "藤崎", stay_2_minoshima: "美野島", stay_3_shuhokan: "由布院", stay_4_kokura_station: "小倉" };
 
-    list.querySelectorAll("[data-open-day]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setView("day", { dayNum: Number(btn.dataset.openDay) });
-      });
-    });
+  const STATUS_IB = {
+    verified_open: { t: "✔ 有開", c: "ib--ok" },
+    holiday_adjusted: { t: "⚠ 調整", c: "ib--warn" },
+    reservation_required: { t: "📞 預約", c: "ib--wfa" },
+    closed_warning: { t: "✖ 休", c: "ib--danger" },
+    check_before_go: { t: "? 確認", c: "" }
+  };
 
-    const badge = document.getElementById("alertBadge");
-    if (badge) {
-      const crit = (state.trip.ny_radar?.alerts || []).filter((a) => a.severity === "critical").length;
-      const total = (state.trip.ny_radar?.alerts || []).length;
-      badge.textContent = String(crit || total);
-      badge.hidden = total === 0;
+  function srcIb(item) {
+    if (item.source === "user") return `<span class="ib ib--user" title="我的行程">❤️ 我的</span>`;
+    if (item.source === "ai") return `<span class="ib ib--ai" title="AI 推薦">✨ 推薦</span>`;
+    if (item.source === "wfa") return `<span class="ib ib--wfa" title="WFA 工作">💻 工作</span>`;
+    const s = sourceBadgeInfo(item);
+    return `<span class="ib" title="${esc(s.label)}">${s.icon} ${esc(s.label)}</span>`;
+  }
+
+  function yenLevel(text) {
+    const m = String(text || "").replace(/,/g, "").match(/[¥￥]\s*(\d+)/);
+    if (!m) return 0;
+    const n = Number(m[1]);
+    if (n === 0) return 0;
+    if (n < 1000) return 1;
+    if (n < 3000) return 2;
+    if (n < 6000) return 3;
+    return 4;
+  }
+
+  function modeIcon(text) {
+    const s = String(text || "");
+    const rules = [
+      [/渡輪|汽船|乘船|遊船|フェリー|ferry/i, "⛴️"],
+      [/巴士|バス|公車|接駁車/, "🚌"],
+      [/地鐵|地下鐵|空港線|七隈|箱崎|單軌/, "🚇"],
+      [/JR|電車|西鐵|新幹線|特急|列車|火車|Sonic|ゆふ/i, "🚆"],
+      [/計程車|Taxi|タクシー|開車|租車/i, "🚕"],
+      [/步行|走路|徒步|直走|散步/, "🚶"]
+    ];
+    let best = null;
+    for (const [re, ico] of rules) {
+      const m = re.exec(s);
+      if (m && (!best || m.index < best.at)) best = { at: m.index, ico };
+    }
+    return best ? best.ico : "➜";
+  }
+
+  function parseHours(str) {
+    const m = String(str || "").match(/(\d{1,2}:\d{2})\s*[–\-~〜～至]\s*(\d{1,2}:\d{2})/);
+    return m ? [m[1], m[2]] : null;
+  }
+
+  function clip(s, n) {
+    const t = String(s || "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+    return t.length > n ? t.slice(0, n - 1) + "…" : t;
+  }
+
+  function fold(icon, title, body, { count = "", cls = "" } = {}) {
+    if (!body || !String(body).trim()) return "";
+    return `
+      <details class="fold ${cls}">
+        <summary><span class="fold-ico" aria-hidden="true">${icon}</span><span>${esc(title)}</span><span class="fold-count">${esc(count)}</span></summary>
+        <div class="fold-body">${body}</div>
+      </details>`;
+  }
+
+  function todayISO() {
+    try {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo" }).format(new Date());
+    } catch {
+      return "";
     }
   }
 
   /* ------------------------------------------------------------------------
-     DAY VIEW: Photo Header + Compact Visual Timeline
+     HOME VIEW: stat row + tripMap + compact photo mosaic calendar
+     ------------------------------------------------------------------------ */
+  function renderHome() {
+    updateCountdown();
+    if (!state.trip) return;
+    const days = state.trip.days || [];
+    const allItems = days.flatMap((d) => d.items || []);
+    const nUser = allItems.filter((i) => i.source === "user").length;
+    const nAi = allItems.filter((i) => i.source === "ai").length;
+
+    const statRow = document.getElementById("statRow");
+    if (statRow) {
+      statRow.innerHTML = `
+        <div class="stat"><div class="stat-num">${days.length}<small>天</small></div><div class="stat-lbl">🗓️ 行程</div></div>
+        <div class="stat"><div class="stat-num">${(state.trip.accommodations || []).length}<small>站</small></div><div class="stat-lbl">🏨 住宿</div></div>
+        <div class="stat stat--user"><div class="stat-num">${nUser}</div><div class="stat-lbl">❤️ 我的</div></div>
+        <div class="stat stat--ai"><div class="stat-num">${nAi}</div><div class="stat-lbl">✨ AI推薦</div></div>`;
+    }
+
+    const mapEl = document.getElementById("tripMap");
+    if (mapEl) {
+      const svg = D("tripMap", state.trip, state.view === "day" ? state.activeDay : undefined);
+      mapEl.innerHTML =
+        svg ||
+        `<div class="map-fallback">${(state.trip.accommodations || [])
+          .map((s) => {
+            const c = THEME_COLOR[STAY_THEME[s.id] || "kanmon"];
+            const a = String(s.check_in || "").slice(5, 10).replace("-", "/").replace(/^0/, "");
+            const b = String(s.check_out || "").slice(5, 10).replace("-", "/").replace(/^0/, "");
+            return `<div class="map-fallback-seg" style="background:${c}">${esc(STAY_SHORT[s.id] || s.name_zh)}<br>${esc(a)}–${esc(b)}</div>`;
+          })
+          .join("")}</div>`;
+    }
+
+    const grid = document.getElementById("dayGrid");
+    if (grid) {
+      const today = todayISO();
+      grid.innerHTML = days
+        .map((d) => {
+          const meta = DAY_META[d.day_number] || DAY_META[1];
+          const items = d.items || [];
+          const u = items.filter((i) => i.source === "user").length;
+          const a = items.filter((i) => i.source === "ai").length;
+          const tag = meta.tag ? `<span class="day-tile-tag ${meta.tagAlert ? "day-tile-tag--alert" : ""}">${esc(meta.tag)}</span>` : "";
+          return `
+            <button type="button" class="day-tile ${d.date === today ? "is-today" : ""}" data-open-day="${d.day_number}" style="--c:${THEME_COLOR[meta.theme]}"
+              aria-label="第 ${d.day_number} 天 ${esc(meta.md)} ${esc(meta.label)}，我的 ${u} 個、推薦 ${a} 個">
+              ${imgTag(meta.img, [meta.fb, HERO_FALLBACK], "", "day-tile-img", false)}
+              <span class="day-tile-corner" aria-hidden="true"></span>
+              <span class="day-tile-top"><span class="day-tile-date">${esc(meta.md)}</span>${tag}</span>
+              <span class="day-tile-bot">
+                <span class="day-tile-name">${meta.emoji} ${esc(meta.label)}</span>
+                <span class="day-tile-dots" aria-hidden="true">
+                  ${u ? `<span><i style="background:var(--user)"></i>${u}</span>` : ""}
+                  ${a ? `<span><i style="background:var(--ai)"></i>${a}</span>` : ""}
+                </span>
+              </span>
+            </button>`;
+        })
+        .join("");
+      grid.querySelectorAll("[data-open-day]").forEach((btn) => {
+        btn.addEventListener("click", () => setView("day", { dayNum: Number(btn.dataset.openDay) }));
+      });
+    }
+
+    const badge = document.getElementById("alertBadge");
+    if (badge) {
+      const alerts = state.trip.ny_radar?.alerts || [];
+      const crit = alerts.filter((x) => x.severity === "critical").length;
+      badge.textContent = String(crit || alerts.length);
+      badge.hidden = alerts.length === 0;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     DAY VIEW: compact header + dayClock + dense timeline + transfer strips
      ------------------------------------------------------------------------ */
   function renderDayView() {
     const days = state.trip?.days || [];
     const day = days.find((d) => d.day_number === state.activeDay);
     if (!day) return;
     const meta = DAY_META[day.day_number] || DAY_META[1];
+    const color = THEME_COLOR[meta.theme];
 
-    // Nav controls
     const ind = document.getElementById("dayIndicator");
     if (ind) ind.textContent = `D${day.day_number}`;
-    const prevTop = document.getElementById("prevDayTop");
-    const nextTop = document.getElementById("nextDayTop");
-    const prevBot = document.getElementById("prevDayBottom");
-    const nextBot = document.getElementById("nextDayBottom");
-    if (prevTop) prevTop.disabled = day.day_number <= 1;
-    if (prevBot) prevBot.disabled = day.day_number <= 1;
-    if (nextTop) nextTop.disabled = day.day_number >= days.length;
-    if (nextBot) nextBot.disabled = day.day_number >= days.length;
+    [["prevDayTop", day.day_number <= 1], ["prevDayBottom", day.day_number <= 1], ["nextDayTop", day.day_number >= days.length], ["nextDayBottom", day.day_number >= days.length]].forEach(([id, dis]) => {
+      const el = document.getElementById(id);
+      if (el) el.disabled = dis;
+    });
 
-    // Full-bleed Photo Header
+    const items = day.items || [];
     const hero = document.getElementById("dayHero");
     if (hero) {
+      hero.style.setProperty("--c", color);
+      const sun = D("weatherSun", day.date, meta.label);
+      const wk = String(day.weekday || "").split("・")[0];
       hero.innerHTML = `
-        ${imgTag(meta.img, [meta.fb, HERO_FALLBACK], `${meta.label} 風景`, "day-hero-img", false)}
-        <div class="day-hero-scrim" aria-hidden="true"></div>
-        <div class="day-hero-body">
-          <div class="day-hero-date">DAY ${day.day_number} · ${esc(meta.md)}（${esc((day.weekday || "").split("・")[0])}）</div>
-          <h2 class="day-hero-title">${meta.emoji} ${esc(meta.label)}</h2>
+        ${imgTag(meta.img, [meta.fb, HERO_FALLBACK], `${meta.label} 風景`, "day-head-img", false)}
+        <div>
+          <div class="day-head-date">DAY ${day.day_number} · ${esc(meta.md)} ${esc(wk)}</div>
+          <h2 class="day-head-title">${meta.emoji} ${esc(meta.label)}</h2>
+          <div class="day-head-meta">
+            ${day.stay_name ? `<span class="pill">🏨 ${esc(clip(day.stay_name, 12))}</span>` : ""}
+            <span class="pill">📍 ${items.length} 站</span>
+          </div>
+          ${sun ? `<div class="day-head-sun">${sun}</div>` : ""}
         </div>`;
     }
 
-    // Visual Timeline Items (Zero paragraph prose!)
+    const clockEl = document.getElementById("dayClock");
+    if (clockEl) {
+      const svg = D("dayClock", items);
+      clockEl.innerHTML = svg;
+      const panel = clockEl.closest(".panel");
+      if (panel) panel.hidden = !svg;
+      clockEl.querySelectorAll("[data-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const it = items[Number(el.getAttribute("data-idx"))];
+          if (it) openItemSheet(it, day.day_number);
+        });
+      });
+    }
+
     const tl = document.getElementById("dayTimeline");
     if (!tl) return;
-    const items = day.items || [];
     tl.innerHTML = items
       .map((it, idx) => {
-        const src = sourceBadgeInfo(it);
         const im = getItemImage(it, day.day_number);
-        const warn = hasWarning(it);
+        const st = STATUS_IB[it.ny_status] || STATUS_IB.check_before_go;
+        const warn = hasWarning(it) && it.ny_status !== "closed_warning" && it.ny_status !== "holiday_adjusted";
         const fav = state.favorites.has(it.id);
+        const lvl = yenLevel(it.price_range);
+        const name = shortSpotName(it.name_zh);
+        const sub = clip(it.category || it.area || "", 14);
+        let move = "";
+        const mv = String(it.transit_to_next || "").trim();
+        if (idx < items.length - 1 && mv && !/^[-—–－]+$/.test(mv)) {
+          const strip = D("transferStrip", mv);
+          move = `
+            <li class="tl-item">
+              <div class="tl-move">
+                ${strip ? `<div class="tl-move-strip" role="img" aria-label="${esc(clip(mv, 60))}">${strip}</div>` : `<span class="tl-move-text">${modeIcon(mv)} <b>${esc(clip(mv, 34))}</b></span>`}
+              </div>
+            </li>`;
+        }
         return `
-          <button type="button" class="spot-card spot-card--${esc(it.source || "ai")}" data-item-idx="${idx}" aria-label="${esc(shortTime(it.time))} ${esc(shortSpotName(it.name_zh))} ${warn ? "有注意事項" : ""}">
-            <div class="spot-thumb-wrap">
-              ${imgTag(im.src, im.fb, shortSpotName(it.name_zh), "spot-thumb", true)}
-              <span class="spot-src-pill" aria-hidden="true">${src.icon}</span>
-            </div>
-            <div class="spot-info">
-              <div class="spot-time">${esc(shortTime(it.time))}</div>
-              <div class="spot-name">${esc(shortSpotName(it.name_zh))}</div>
-            </div>
-            <div class="spot-side" aria-hidden="true">
-              ${warn ? `<span class="spot-warn">⚠️</span>` : ""}
-              ${fav ? `<span class="spot-fav">★</span>` : ""}
-              <span class="spot-chevron">›</span>
-            </div>
-          </button>`;
+          <li class="tl-item">
+            <div class="tl-time">${esc(shortTime(it.time))}${it.duration ? `<small>${esc(clip(it.duration, 6))}</small>` : ""}</div>
+            <button type="button" class="tl-row tl-row--${esc(it.source || "ai")}" data-item-idx="${idx}" aria-label="${esc(shortTime(it.time))} ${esc(name)}">
+              ${imgTag(im.src, im.fb, "", "tl-thumb", false)}
+              <span class="tl-main">
+                <span class="tl-head"><span class="tl-name">${esc(name)}</span><span class="tl-sub">${esc(sub)}</span></span>
+                <span class="tl-badges">
+                  ${srcIb(it)}
+                  <span class="ib ${st.c}">${st.t}</span>
+                  ${warn ? `<span class="ib ib--warn" title="有注意事項">⚠️</span>` : ""}
+                  ${lvl ? `<span class="ib" title="價位">${"¥".repeat(lvl)}</span>` : ""}
+                  ${fav ? `<span class="ib ib--fav" title="已收藏">★</span>` : ""}
+                </span>
+              </span>
+              <span class="tl-chev" aria-hidden="true">›</span>
+            </button>
+          </li>${move}`;
       })
       .join("");
 
@@ -612,185 +759,233 @@
   }
 
   /* ------------------------------------------------------------------------
-     Item Detail Bottom Sheet (All text lives here, neatly collapsible!)
+     Item Detail Sheet: small photo, icon pills, diagrams, 3 icon actions,
+     labeled folds (collapsed by default)
      ------------------------------------------------------------------------ */
+  function favActInner(on) {
+    return `<span class="act-ico" aria-hidden="true">${on ? "★" : "☆"}</span><span>${on ? "已收藏" : "收藏"}</span>`;
+  }
+
   function openItemSheet(item, dayNum) {
     const src = sourceBadgeInfo(item);
-    const ny = NY_LABEL[item.ny_status] || NY_LABEL.check_before_go;
+    const st = STATUS_IB[item.ny_status] || STATUS_IB.check_before_go;
     const im = getItemImage(item, dayNum);
     const isFav = state.favorites.has(item.id);
     const mapHref = safeHref(item.google_maps_url);
     const ytHref = item.recommended_by?.is_video ? safeHref(item.recommended_by.youtube_link) : "";
-    const ytTs = item.recommended_by?.timestamp || "看片段";
-
-    const warnOpen = item.ny_status === "closed_warning" || item.ny_status === "holiday_adjusted";
     const planB = Array.isArray(item.plan_b) ? item.plan_b : [];
-    const srcs = (Array.isArray(item.source_urls) ? item.source_urls : []).map(safeHref).filter(Boolean).slice(0, 3);
+    const srcs = (Array.isArray(item.source_urls) ? item.source_urls : []).map(safeHref).filter(Boolean).slice(0, 6);
+
+    const statusSvg = D("statusBadge", item.ny_status);
+    const hrs = parseHours(item.hours_detail);
+    const planned = shortTime(item.time);
+    const hoursSvg = (item.hours_detail ? D("hoursBar", item.hours_detail, null, item.time) : "") || (hrs ? D("hoursBar", hrs[0], hrs[1], /\d/.test(planned) ? planned : undefined) : "");
+    const priceSvg = item.price_range ? D("priceMeter", item.price_range) : "";
+    const lvl = yenLevel(item.price_range);
+
+    const facts = [];
+    if (item.hours_detail) {
+      facts.push(`<div class="fact"><span class="fact-ico" aria-hidden="true">🕒</span>${
+        hoursSvg ? `<div class="fact-viz" role="img" aria-label="營業 ${esc(clip(item.hours_detail, 40))}">${hoursSvg}</div>` : `<div class="fact-txt">${esc(clip(item.hours_detail, 44))}</div>`
+      }</div>`);
+    }
+    if (item.price_range) {
+      facts.push(`<div class="fact"><span class="fact-ico" aria-hidden="true">💴</span>${
+        priceSvg ? `<div class="fact-viz" role="img" aria-label="價位 ${esc(clip(item.price_range, 30))}">${priceSvg}</div>` : `<div class="fact-txt"><b>${lvl ? "¥".repeat(lvl) : ""}</b> ${esc(clip(item.price_range, 24))}</div>`
+      }</div>`);
+    }
+    if (item.must_try) facts.push(`<div class="fact"><span class="fact-ico" aria-hidden="true">🍽️</span><div class="fact-txt"><b>必點</b> ${esc(clip(item.must_try, 36))}</div></div>`);
+    if (item.area) facts.push(`<div class="fact"><span class="fact-ico" aria-hidden="true">📍</span><div class="fact-txt">${esc(clip(item.area, 30))}</div></div>`);
+
+    const warnBody = [
+      item.warning_note ? `<div class="warn-box">${formatRichText(item.warning_note)}</div>` : "",
+      item.suggested_fix ? `<div class="tip-box"><strong>💡 建議</strong> ${formatRichText(item.suggested_fix)}</div>` : "",
+      item.ny_detail ? `<div>${formatRichText(item.ny_detail)}</div>` : ""
+    ].join("");
+    const highlights = Array.isArray(item.highlights) ? item.highlights : [];
+    const nextTransit = String(item.transit_to_next || "").trim();
+    const kvRows = [
+      item.hours_detail ? `<dt>營業</dt><dd>${formatRichText(item.hours_detail)}</dd>` : "",
+      item.price_range ? `<dt>價格</dt><dd>${esc(item.price_range)}</dd>` : "",
+      item.address ? `<dt>地址</dt><dd>${esc(item.address)}</dd>` : "",
+      nextTransit && !/^[-—–－]+$/.test(nextTransit) ? `<dt>下一站</dt><dd>${formatRichText(nextTransit)}</dd>` : ""
+    ].filter(Boolean).join("");
+    const infoBody = [
+      highlights.length ? `<div class="sheet-badges">${highlights.slice(0, 5).map((h) => `<span class="pill">${esc(clip(h, 16))}</span>`).join("")}</div>` : "",
+      item.description ? `<div>${formatRichText(item.description)}</div>` : "",
+      kvRows ? `<dl class="kv">${kvRows}</dl>` : ""
+    ].join("");
+    const pbBody = planB
+      .map((pb) => {
+        const pm = safeHref(pb.google_maps_url);
+        return `
+          <div class="pb-item">
+            <div>
+              <div class="pb-name">${esc(pb.name_zh || pb.name_ja)}</div>
+              ${pb.hours ? `<div class="pb-note">🕒 ${esc(pb.hours)}</div>` : ""}
+              ${pb.note ? `<div class="pb-note">${formatRichText(clip(pb.note, 90))}</div>` : ""}
+            </div>
+            ${pm ? `<a href="${esc(pm)}" target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn--sm" aria-label="導航到 ${esc(pb.name_zh || "")}">🗺️</a>` : ""}
+          </div>`;
+      })
+      .join("");
+    const srcBody = srcs.length
+      ? `<div class="src-links">${srcs.map((u) => `<a class="src-link" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(formatDomain(u))} ↗</a>`).join("")}</div>`
+      : "";
+
+    const warnCls = item.ny_status === "closed_warning" ? "fold--danger" : hasWarning(item) ? "fold--warn" : "";
+    const folds = [
+      fold("⚠️", "注意事項", warnBody, { cls: warnCls }),
+      fold("ℹ️", "介紹與地址", infoBody),
+      fold("↻", "備案 Plan B", pbBody, { count: planB.length ? `${planB.length} 個` : "" }),
+      fold("🔗", "查核來源", srcBody, { count: srcs.length ? `${srcs.length} 個` : "" })
+    ].join("");
+
+    const sheetTime = (() => {
+      const s = String(item.time || "").trim();
+      if (!s) return "";
+      const k = s.lastIndexOf("建議");
+      if (k >= 0 && /\d{1,2}:\d{2}/.test(s.slice(k))) return clip(s.slice(k), 18);
+      return clip(s, 22);
+    })();
 
     const html = `
       ${imgTag(im.src, im.fb, item.name_zh, "sheet-photo", false)}
-
+      ${item.name_ja && item.name_ja !== item.name_zh ? `<p class="sheet-ja">${esc(item.name_ja)}</p>` : ""}
       <div class="sheet-badges">
         <span class="pill ${src.cls}">${src.icon} ${esc(src.label)}</span>
-        <span class="pill ${ny.cls}">${esc(ny.text)}</span>
-        ${item.time ? `<span class="pill">🕒 ${esc(item.time)}</span>` : ""}
-        ${item.price_range ? `<span class="pill">💴 ${esc(item.price_range)}</span>` : ""}
+        ${statusSvg ? `<span role="img" aria-label="${esc(st.t)}">${statusSvg}</span>` : `<span class="pill ${st.c.replace("ib--", "pill--")}">${esc(st.t)}</span>`}
+        ${sheetTime ? `<span class="pill">🕒 ${esc(sheetTime)}</span>` : ""}
+        ${item.duration ? `<span class="pill">⏱ ${esc(clip(item.duration, 10))}</span>` : ""}
       </div>
-
-      ${item.name_ja && item.name_ja !== item.name_zh ? `<p class="sheet-ja">${esc(item.name_ja)}</p>` : ""}
-
-      <div class="sheet-actions">
-        ${mapHref ? `<a href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--green big-btn--block">🗺️ 打開 Google Maps 導航</a>` : ""}
-        ${ytHref ? `<a href="${esc(ytHref)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--brick big-btn--block">▶️ 看 YouTube（${esc(ytTs)}）</a>` : ""}
-        <button type="button" class="big-btn big-btn--outline big-btn--block" id="sheetFavBtn">
-          ${isFav ? "★ 已收藏（點我取消）" : "☆ 收藏這個景點"}
-        </button>
+      ${facts.length ? `<div class="facts">${facts.join("")}</div>` : ""}
+      <div class="act-row">
+        ${mapHref ? `<a href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" class="act act--map"><span class="act-ico" aria-hidden="true">🗺️</span><span>導航</span></a>` : `<span class="act" aria-disabled="true"><span class="act-ico" aria-hidden="true">🗺️</span><span>無地圖</span></span>`}
+        ${ytHref ? `<a href="${esc(ytHref)}" target="_blank" rel="noopener noreferrer" class="act act--yt"><span class="act-ico" aria-hidden="true">▶️</span><span>${esc(item.recommended_by?.timestamp || "影片")}</span></a>` : `<span class="act" aria-disabled="true"><span class="act-ico" aria-hidden="true">▶️</span><span>無影片</span></span>`}
+        <button type="button" class="act act--fav ${isFav ? "is-on" : ""}" id="sheetFavBtn" aria-pressed="${isFav}">${favActInner(isFav)}</button>
       </div>
+      ${folds ? `<div class="fold-group">${folds}</div>` : ""}`;
 
-      ${
-        item.warning_note || item.suggested_fix
-          ? `<details class="fold" ${warnOpen ? "open" : ""}>
-              <summary>⚠️ 過年提醒與替代建議</summary>
-              <div class="fold-body">
-                ${item.warning_note ? `<div>${formatRichText(item.warning_note)}</div>` : ""}
-                ${item.suggested_fix ? `<div class="ticket-alert" style="background:var(--kanmon-bg);border-color:var(--line);color:var(--kanmon);"><strong>💡 建議：</strong>${formatRichText(item.suggested_fix)}</div>` : ""}
-              </div>
-            </details>`
-          : ""
-      }
-
-      <details class="fold" open>
-        <summary>ℹ️ 營業時間與介紹</summary>
-        <div class="fold-body">
-          ${item.hours_detail ? `<div><strong>營業：</strong>${formatRichText(item.hours_detail)}</div>` : ""}
-          ${item.address ? `<div><strong>地址：</strong>${esc(item.address)}</div>` : ""}
-          ${item.description ? `<div>${formatRichText(item.description)}</div>` : ""}
-          ${item.must_try ? `<div><strong>必點：</strong>${formatRichText(item.must_try)}</div>` : ""}
-          ${item.transit_to_next ? `<div><strong>下一段交通：</strong>${formatRichText(item.transit_to_next)}</div>` : ""}
-        </div>
-      </details>
-
-      ${
-        planB.length
-          ? `<details class="fold">
-              <summary>↻ 備案 Plan B（${planB.length}）</summary>
-              <div class="fold-body">
-                ${planB
-                  .map((pb) => {
-                    const pm = safeHref(pb.google_maps_url);
-                    return `
-                      <div class="mini-card">
-                        <h4 class="mini-card-title">${esc(pb.name_zh || pb.name_ja)}</h4>
-                        ${pb.hours ? `<div>🕒 ${esc(pb.hours)}</div>` : ""}
-                        ${pb.note ? `<div>${formatRichText(pb.note)}</div>` : ""}
-                        ${pm ? `<a href="${esc(pm)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--green big-btn--block">🗺️ 導航</a>` : ""}
-                      </div>`;
-                  })
-                  .join("")}
-              </div>
-            </details>`
-          : ""
-      }
-
-      ${
-        srcs.length
-          ? `<details class="fold">
-              <summary>🔗 查核來源連結</summary>
-              <div class="fold-body">
-                <ul>
-                  ${srcs.map((u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(formatDomain(u))} ↗</a></li>`).join("")}
-                </ul>
-              </div>
-            </details>`
-          : ""
-      }`;
-
-    openSheet(item.name_zh, html, (body) => {
+    openSheet(shortSpotName(item.name_zh) === item.name_zh ? item.name_zh : clip(item.name_zh, 40), html, (body) => {
       const fb = body.querySelector("#sheetFavBtn");
-      if (fb) {
-        fb.addEventListener("click", () => {
-          if (state.favorites.has(item.id)) {
-            state.favorites.delete(item.id);
-            fb.textContent = "☆ 收藏這個景點";
-            showToast("已取消收藏");
-          } else {
-            state.favorites.add(item.id);
-            fb.textContent = "★ 已收藏（點我取消）";
-            showToast("已加入收藏！");
-          }
-          saveFavs();
-          syncHash();
-          if (state.view === "day") renderDayView();
-        });
-      }
+      if (!fb) return;
+      fb.addEventListener("click", () => {
+        const on = !state.favorites.has(item.id);
+        if (on) state.favorites.add(item.id);
+        else state.favorites.delete(item.id);
+        fb.innerHTML = favActInner(on);
+        fb.classList.toggle("is-on", on);
+        fb.setAttribute("aria-pressed", String(on));
+        showToast(on ? "已加入收藏！" : "已取消收藏");
+        saveFavs();
+        syncHash();
+        if (state.view === "day") renderDayView();
+      });
     });
   }
 
   /* ------------------------------------------------------------------------
-     ALERTS VIEW (ny_radar simple visual cards -> bottom sheet)
+     ALERTS VIEW: date timeline + reservation tiles
      ------------------------------------------------------------------------ */
+  const SEV = {
+    critical: { ico: "🚨", lbl: "必看", cls: "pill--danger" },
+    warning: { ico: "⚠️", lbl: "注意", cls: "pill--warn" },
+    tip: { ico: "💡", lbl: "小提醒", cls: "pill--ok" },
+    info: { ico: "💡", lbl: "小提醒", cls: "pill--ok" }
+  };
+
+  function mdFromISO(iso) {
+    const m = String(iso || "").match(/\d{4}-(\d{2})-(\d{2})/);
+    return m ? `${Number(m[1])}/${Number(m[2])}` : String(iso || "");
+  }
+
   function renderAlertsView() {
     const aEl = document.getElementById("alertCards");
     const rEl = document.getElementById("reserveCards");
     if (!aEl || !rEl || !state.trip) return;
-
     const alerts = state.trip.ny_radar?.alerts || [];
-    aEl.innerHTML = alerts
-      .map((a, idx) => {
-        const icon = a.severity === "critical" ? "🚨" : a.severity === "warning" ? "⚠️" : "💡";
-        return `
-          <button type="button" class="alert-item-card alert-item-card--${esc(a.severity || "warning")}" data-alert-idx="${idx}">
-            <span class="alert-item-icon" aria-hidden="true">${icon}</span>
-            <div class="alert-item-body">
-              <div class="alert-item-date">${esc(a.date || "")}${a.day_number ? ` · D${a.day_number}` : ""}</div>
-              <div class="alert-item-title">${esc(a.title)}</div>
-            </div>
-            <span class="spot-chevron" aria-hidden="true">›</span>
-          </button>`;
-      })
+
+    const legend = document.getElementById("sevLegend");
+    if (legend) {
+      const counts = {};
+      alerts.forEach((a) => (counts[a.severity || "warning"] = (counts[a.severity || "warning"] || 0) + 1));
+      legend.innerHTML = ["critical", "warning", "tip", "info"]
+        .filter((k) => counts[k])
+        .map((k) => `<span class="pill ${SEV[k].cls}">${SEV[k].ico} ${SEV[k].lbl} ${counts[k]}</span>`)
+        .join("");
+    }
+
+    const groups = [];
+    alerts.forEach((a, idx) => {
+      const key = a.date || "";
+      let g = groups.find((x) => x.key === key);
+      if (!g) groups.push((g = { key, day: a.day_number, list: [] }));
+      g.list.push({ a, idx });
+    });
+    groups.sort((x, y) => String(x.key).localeCompare(String(y.key)));
+
+    aEl.innerHTML = groups
+      .map(
+        (g) => `
+        <li class="alert-day">
+          <div class="alert-date">${esc(mdFromISO(g.key))}${g.day ? `<small>D${g.day}</small>` : ""}</div>
+          <div class="alert-list">
+            ${g.list
+              .map(({ a, idx }) => {
+                const sv = SEV[a.severity] || SEV.warning;
+                return `
+                  <button type="button" class="alert-row alert-row--${esc(a.severity || "warning")}" data-alert-idx="${idx}">
+                    <span class="alert-ico" aria-hidden="true">${sv.ico}</span>
+                    <span class="alert-title">${esc(a.title)}</span>
+                    <span class="tl-chev" aria-hidden="true">›</span>
+                  </button>`;
+              })
+              .join("")}
+          </div>
+        </li>`
+      )
       .join("");
 
     aEl.querySelectorAll("[data-alert-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const a = alerts[Number(btn.dataset.alertIdx)];
         if (!a) return;
+        const sv = SEV[a.severity] || SEV.warning;
         const src = safeHref(a.source_url);
         openSheet(
           a.title,
           `
           <div class="sheet-badges">
-            <span class="pill ${a.severity === "critical" ? "pill--danger" : "pill--warn"}">${esc(a.date || "")}</span>
+            <span class="pill ${sv.cls}">${sv.ico} ${sv.lbl}</span>
+            <span class="pill">📅 ${esc(mdFromISO(a.date))}${a.day_number ? ` · D${a.day_number}` : ""}</span>
           </div>
-          <div class="mini-card"><div>${formatRichText(a.detail || "")}</div></div>
-          ${a.action ? `<div class="ticket-alert"><strong>✅ 建議做法：</strong>${formatRichText(a.action)}</div>` : ""}
-          <div class="sheet-actions">
-            ${a.day_number ? `<button type="button" class="big-btn big-btn--primary big-btn--block" id="jumpAlertDayBtn">前往 Day ${a.day_number} 行程 →</button>` : ""}
-            ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--outline big-btn--block">🔗 看官方公告 ↗</a>` : ""}
+          <div class="facts">
+            <div class="fact"><span class="fact-ico" aria-hidden="true">📢</span><div class="fact-txt">${formatRichText(a.detail || "")}</div></div>
+            ${a.action ? `<div class="fact"><span class="fact-ico" aria-hidden="true">✅</span><div class="fact-txt"><b>怎麼做</b> ${formatRichText(a.action)}</div></div>` : ""}
+          </div>
+          <div class="act-row" style="grid-template-columns:repeat(2,1fr)">
+            ${a.day_number ? `<button type="button" class="act act--map" id="jumpAlertDayBtn"><span class="act-ico" aria-hidden="true">🗓️</span><span>看 Day ${a.day_number}</span></button>` : ""}
+            ${src ? `<a href="${esc(src)}" target="_blank" rel="noopener noreferrer" class="act"><span class="act-ico" aria-hidden="true">🔗</span><span>官方公告</span></a>` : ""}
           </div>`,
           (body) => {
-            const jb = body.querySelector("#jumpAlertDayBtn");
-            if (jb) {
-              jb.addEventListener("click", () => {
-                closeSheet();
-                setView("day", { dayNum: a.day_number });
-              });
-            }
+            body.querySelector("#jumpAlertDayBtn")?.addEventListener("click", () => {
+              closeSheet();
+              setView("day", { dayNum: a.day_number });
+            });
           }
         );
       });
     });
 
     const reserves = state.trip.ny_radar?.reservations || [];
+    const resIcon = (t) => (/由布院之森|特急|JR|新幹線|列車|Sonic/.test(t) ? "🚆" : /巴士|バス/.test(t) ? "🚌" : /溫泉|旅館/.test(t) ? "♨️" : /餐|鍋|壽司|河豚|料理|鰻/.test(t) ? "🍽️" : /船/.test(t) ? "⛴️" : "🎫");
     rEl.innerHTML = reserves
       .map(
         (r, idx) => `
-          <button type="button" class="alert-item-card alert-item-card--${r.priority === "high" ? "critical" : "tip"}" data-res-idx="${idx}">
-            <span class="alert-item-icon" aria-hidden="true">📌</span>
-            <div class="alert-item-body">
-              <div class="alert-item-date">${esc(r.channel || "")}</div>
-              <div class="alert-item-title">${esc(r.item)}</div>
-            </div>
-            <span class="spot-chevron" aria-hidden="true">›</span>
+          <button type="button" class="tile ${r.priority === "high" ? "tile--high" : ""}" data-res-idx="${idx}">
+            <span class="tile-ico" aria-hidden="true">${resIcon(r.item || "")}</span>
+            <span class="tile-title">${esc(clip(r.item, 40))}</span>
+            <span class="tile-meta">${r.priority === "high" ? "🔴 " : ""}${esc(clip(r.deadline || r.channel || "", 22))}</span>
           </button>`
       )
       .join("");
@@ -802,10 +997,11 @@
         openSheet(
           r.item,
           `
-          <div class="mini-card">
-            <div><strong>📅 截止/開賣：</strong>${esc(r.deadline || "")}</div>
-            <div><strong>📲 預約管道：</strong>${esc(r.channel || "")}</div>
-            ${r.note ? `<div>${formatRichText(r.note)}</div>` : ""}
+          <div class="sheet-badges">${r.priority === "high" ? `<span class="pill pill--danger">🔴 優先</span>` : `<span class="pill">一般</span>`}</div>
+          <div class="facts">
+            ${r.deadline ? `<div class="fact"><span class="fact-ico" aria-hidden="true">📅</span><div class="fact-txt"><b>截止/開賣</b> ${esc(r.deadline)}</div></div>` : ""}
+            ${r.channel ? `<div class="fact"><span class="fact-ico" aria-hidden="true">📲</span><div class="fact-txt"><b>管道</b> ${esc(r.channel)}</div></div>` : ""}
+            ${r.note ? `<div class="fact"><span class="fact-ico" aria-hidden="true">💡</span><div class="fact-txt">${formatRichText(r.note)}</div></div>` : ""}
           </div>`
         );
       });
@@ -813,7 +1009,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     TICKETS VIEW (Flights + Stays + Passes, privacy hidden by default)
+     TICKETS VIEW: boarding passes, stay bar, route strips (PNR hidden default)
      ------------------------------------------------------------------------ */
   function updatePrivacyButton() {
     const btn = document.getElementById("privacyBtn");
@@ -821,8 +1017,13 @@
     const tx = document.getElementById("privacyBtnText");
     if (!btn) return;
     btn.setAttribute("aria-pressed", String(state.privacyHidden));
-    if (em) em.textContent = state.privacyHidden ? "👁️" : "🙈";
-    if (tx) tx.textContent = state.privacyHidden ? "已隱藏訂位代號 · 點我看" : "顯示中 · 點我再隱藏";
+    if (em) em.textContent = state.privacyHidden ? "🙈" : "👁️";
+    if (tx) tx.textContent = state.privacyHidden ? "代號已隱藏" : "顯示中 · 點我隱藏";
+  }
+
+  function parseFlightRoute(route) {
+    const m = String(route || "").match(/([A-Z]{3}).*?(\d{1,2}:\d{2}).*?→\s*([A-Z]{3}).*?(\d{1,2}:\d{2})/);
+    return m ? { from: m[1], dep: m[2], to: m[3], arr: m[4], plus1: /\+1/.test(route) } : null;
   }
 
   function renderTicketsView() {
@@ -830,146 +1031,173 @@
     const fEl = document.getElementById("flightCards");
     const sEl = document.getElementById("stayCards");
     const pEl = document.getElementById("passCards");
+    const barEl = document.getElementById("stayBar");
     if (!state.trip || !fEl || !sEl || !pEl) return;
 
     const travelers = state.trip.meta?.travelers || [];
-    const travText = state.privacyHidden
-      ? travelers.map((_, i) => `旅客 ${String.fromCharCode(65 + i)}`).join(" · ")
-      : travelers.join(" · ");
+    const travText = state.privacyHidden ? travelers.map((_, i) => `旅客${String.fromCharCode(65 + i)}`).join("、") : travelers.join("、");
 
     fEl.innerHTML = (state.trip.flights || [])
       .map((f) => {
         const isRet = f.leg === "return";
+        const r = parseFlightRoute(f.route);
         const pnr = state.privacyHidden ? "●●●●●●" : f.pnr;
         const fac = f.kkj_arrival_facilities || f.kkj_departure_facilities || {};
+        const facBody = [
+          f.checkin_note ? `<div class="warn-box">${formatRichText(f.checkin_note)}</div>` : "",
+          ...Object.values(fac).map((v) => `<div>${formatRichText(v)}</div>`)
+        ].join("");
         return `
-          <article class="ticket-card">
-            <div class="ticket-head ${isRet ? "ticket-head--return" : ""}">
-              <span>${isRet ? "回程" : "去程"} · 星悅航空</span>
-              <span>${esc(f.flight_no)}</span>
-            </div>
-            <div class="ticket-body">
-              <div class="ticket-route">${esc(f.route)}</div>
-              <div class="ticket-kv">
-                <span>📅 ${esc(f.date)}</span>
-                <span>代號 <span class="pnr-chip">${esc(pnr)}</span></span>
+          <article class="bpass">
+            <div class="bpass-main">
+              <div class="bpass-top"><span class="bpass-leg ${isRet ? "bpass-leg--ret" : ""}">${isRet ? "回程" : "去程"}</span><span>星悅 ${esc(f.flight_no)} · ${esc(mdFromISO(f.date))}</span></div>
+              ${
+                r
+                  ? `<div class="bpass-route">
+                      <div class="bpass-ap"><div class="bpass-code">${esc(r.from)}</div><div class="bpass-time">${esc(r.dep)}</div></div>
+                      <div class="bpass-plane" aria-hidden="true"><span>✈️</span></div>
+                      <div class="bpass-ap"><div class="bpass-code">${esc(r.to)}</div><div class="bpass-time">${esc(r.arr)}${r.plus1 ? "<sup>+1</sup>" : ""}</div></div>
+                    </div>`
+                  : `<div class="fact-txt">${esc(f.route)}</div>`
+              }
+              <div class="bpass-foot">
+                ${travelers.length ? `<span class="pill">👥 ${esc(travText)}</span>` : ""}
+                <span class="pill pill--warn">⏰ 起飛前 60 分截止</span>
               </div>
-              <div style="font-size:17px;color:var(--ink-muted);">旅客：${esc(travText)}</div>
-              <div class="ticket-alert">${formatRichText(f.checkin_note || "")}</div>
-              <details class="fold">
-                <summary>🚌 機場巴士與設施細節</summary>
-                <div class="fold-body">
-                  ${Object.values(fac).map((v) => `<div>${formatRichText(v)}</div>`).join("")}
-                </div>
-              </details>
             </div>
+            <div class="bpass-stub">
+              <span class="bpass-stub-lbl">訂位代號</span>
+              <span class="pnr-chip">${esc(pnr)}</span>
+            </div>
+            <div class="bpass-more">${fold("🚌", isRet ? "報到與去機場" : "報到與出機場", facBody)}</div>
           </article>`;
       })
       .join("");
 
-    const stayFields = [
-      ["access_and_surroundings", "交通與周邊"],
-      ["brunch_breakfast_tip", "早餐推薦"],
-      ["move_in_logistics_1228", "搬家動線"],
-      ["distance_and_shuttle", "接駁資訊"],
-      ["onsen_hours", "溫泉時間"],
-      ["convenience_and_luggage", "寄放行李"],
-      ["breakfast_and_facilities", "早餐設施"],
-      ["luggage_note", "行李提醒"],
-      ["dinner_and_ny_note", "晚餐與跨年"],
-      ["ny_2026_2027_note", "跨年提醒"]
-    ];
+    const accs = state.trip.accommodations || [];
+    if (barEl) {
+      const svg = D("stayBar", accs);
+      const total = accs.reduce((s, a) => s + (Number(a.nights) || 0), 0) || 1;
+      barEl.innerHTML =
+        svg ||
+        `<div class="stay-strip" role="img" aria-label="住宿分段">
+          ${accs
+            .map((a) => {
+              const c = THEME_COLOR[STAY_THEME[a.id] || "kanmon"];
+              return `<div class="stay-strip-seg" style="flex:${Number(a.nights) || 1};background:${c};border-right:2px solid #fff">${esc(STAY_SHORT[a.id] || "")} ${esc(a.nights)}晚</div>`;
+            })
+            .join("")}
+        </div>
+        <div class="stay-strip-axis"><span>12/26</span><span>12/28</span><span>1/3</span><span>1/4</span><span>1/6</span></div>`;
+      barEl.dataset.total = String(total);
+    }
 
-    sEl.innerHTML = (state.trip.accommodations || [])
+    const stayFields = [
+      ["access_and_surroundings", "周邊"],
+      ["brunch_breakfast_tip", "早餐"],
+      ["move_in_logistics_1228", "搬家"],
+      ["distance_and_shuttle", "接駁"],
+      ["onsen_hours", "溫泉"],
+      ["convenience_and_luggage", "行李"],
+      ["breakfast_and_facilities", "設施"],
+      ["luggage_note", "行李"],
+      ["dinner_and_ny_note", "晚餐"],
+      ["ny_2026_2027_note", "跨年"]
+    ];
+    const dt = (s) => {
+      const m = String(s || "").match(/\d{4}-(\d{2})-(\d{2}).*?(\d{1,2}:\d{2})?$/);
+      const t = String(s || "").match(/(\d{1,2}:\d{2})/);
+      return m ? `${Number(m[1])}/${Number(m[2])}${t ? " " + t[1] : ""}` : String(s || "");
+    };
+    sEl.innerHTML = accs
       .map((s) => {
         const mapHref = safeHref(s.maps_url);
         const bookHref = safeHref(s.booking_url);
-        const details = stayFields
-          .filter(([k]) => Boolean(s[k]))
-          .map(([k, lbl]) => `<div><strong>${lbl}：</strong>${formatRichText(s[k])}</div>`)
-          .join("");
+        const c = THEME_COLOR[STAY_THEME[s.id] || "kanmon"];
+        const rows = stayFields.filter(([k]) => Boolean(s[k]));
+        const details = rows.length
+          ? `<dl class="kv">${rows.map(([k, lbl]) => `<dt>${lbl}</dt><dd>${formatRichText(s[k])}</dd>`).join("")}${s.address ? `<dt>地址</dt><dd>${esc(s.address)}</dd>` : ""}</dl>`
+          : "";
         return `
-          <article class="ticket-card">
-            <div class="ticket-head ticket-head--stay">
-              <span>${esc(s.name_zh)}</span>
-              <span>${esc(s.nights)} 晚</span>
-            </div>
-            <div class="ticket-body">
-              <div style="font-family:var(--font-mono);font-size:17px;font-weight:700;color:var(--mojiko);">
-                ${esc(s.check_in)} → ${esc(s.check_out)}
+          <article class="stay-row" style="--c:${c}">
+            <div class="stay-row-main">
+              <div class="stay-nights">${esc(s.nights)}<small>晚</small></div>
+              <div style="min-width:0">
+                <div class="stay-name">${esc(s.name_zh)}</div>
+                <div class="stay-dates">${esc(dt(s.check_in))} → ${esc(dt(s.check_out))}</div>
               </div>
-              <div style="font-size:16px;color:var(--ink-muted);">📍 ${esc(s.address || "")}</div>
-              <div class="sheet-actions" style="grid-template-columns:${mapHref && bookHref ? "1fr 1fr" : "1fr"};">
-                ${mapHref ? `<a href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--green">🗺️ 地圖</a>` : ""}
-                ${bookHref ? `<a href="${esc(bookHref)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--outline">🔗 訂單</a>` : ""}
+              <div class="stay-acts">
+                ${mapHref ? `<a href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn--sm" aria-label="地圖">🗺️</a>` : ""}
+                ${bookHref ? `<a href="${esc(bookHref)}" target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn--sm" aria-label="訂單">🔗</a>` : ""}
               </div>
-              ${
-                details
-                  ? `<details class="fold">
-                      <summary>更多住宿提醒</summary>
-                      <div class="fold-body">${details}</div>
-                    </details>`
-                  : ""
-              }
             </div>
+            ${fold("📋", "住宿提醒", details, { count: rows.length ? `${rows.length} 項` : "" })}
           </article>`;
       })
       .join("");
 
-    // Transit passes & key routes (supports route_nishitetsu_pass cleanly)
     const tp = state.trip.transit_passes || {};
     const rec = tp.pass_analysis?.verdict_and_math?.recommendation || "";
+    const recFirst = rec ? String(rec).replace(/\*\*/g, "").split(/(?<=[。！])/)[0] : "";
     const routesHtml = (tp.routes || [])
       .map((r) => {
         const lines = [];
-        if (r.duration) lines.push(`<div><strong>時間：</strong>${formatRichText(r.duration)}</div>`);
-        if (r.fare_jpy) lines.push(`<div><strong>費用：</strong>${formatRichText(r.fare_jpy)}</div>`);
-        if (r.pass_price_jpy) lines.push(`<div><strong>票價：</strong>${formatRichText(r.pass_price_jpy)}</div>`);
-        if (r.included) lines.push(`<div><strong>包含：</strong>${formatRichText(r.included)}</div>`);
-        if (r.comparison) lines.push(`<div><strong>試算：</strong>${formatRichText(r.comparison)}</div>`);
-        if (r.schedule_2026) lines.push(`<div><strong>時刻：</strong>${formatRichText(r.schedule_2026)}</div>`);
-        if (r.recommended_option) lines.push(`<div><strong>建議：</strong>${formatRichText(r.recommended_option)}</div>`);
-        if (Array.isArray(r.breakdown) && r.breakdown.length) {
-          lines.push(`<div><strong>拆解：</strong><ul>${r.breakdown.map((x) => `<li>${formatRichText(x)}</li>`).join("")}</ul></div>`);
-        }
+        const kv = [
+          ["時間", r.duration],
+          ["費用", r.fare_jpy],
+          ["票價", r.pass_price_jpy],
+          ["包含", r.included],
+          ["試算", r.comparison],
+          ["時刻", r.schedule_2026],
+          ["建議", r.recommended_option]
+        ].filter(([, v]) => v);
+        if (kv.length) lines.push(`<dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${formatRichText(v)}</dd>`).join("")}</dl>`);
+        if (Array.isArray(r.breakdown) && r.breakdown.length) lines.push(`<ul>${r.breakdown.map((x) => `<li>${formatRichText(x)}</li>`).join("")}</ul>`);
         if (Array.isArray(r.official_timetable_examples) && r.official_timetable_examples.length) {
-          lines.push(`<div><strong>班次：</strong><ul>${r.official_timetable_examples.map((x) => `<li>${formatRichText(x)}</li>`).join("")}</ul></div>`);
+          lines.push(`<ul>${r.official_timetable_examples.map((x) => `<li>${formatRichText(x)}</li>`).join("")}</ul>`);
         }
-        if (r.verdict) lines.push(`<div class="ticket-alert" style="background:var(--yufuin-bg);border-color:var(--yufuin);color:#2F4B34;"><strong>結論：</strong>${formatRichText(r.verdict)}</div>`);
-        if (r.warning) lines.push(`<div class="ticket-alert">${formatRichText(r.warning)}</div>`);
+        if (r.verdict) lines.push(`<div class="tip-box"><strong>結論</strong> ${formatRichText(r.verdict)}</div>`);
+        if (r.warning) lines.push(`<div class="warn-box">${formatRichText(r.warning)}</div>`);
+        const strip = D("transferStrip", r);
+        const rawFare = String(r.fare_jpy || r.pass_price_jpy || "");
+        const fareMatch = rawFare.match(/\*\*\s*([¥￥]\s?[\d,]+)\s*\*\*/) || rawFare.replace(/\*\*/g, "").match(/([¥￥]\s?[\d,]+)/);
+        const fareText = fareMatch ? fareMatch[1].replace(/\s+/g, "") : "";
+        const mins = String(r.duration || "").replace(/\*\*/g, "");
+        const cleanRouteName = String(r.name || "").replace(/[（(][^）)]*[）)]/g, "");
         return `
-          <details class="fold">
-            <summary>${esc(r.name)}</summary>
-            <div class="fold-body">${lines.join("")}</div>
-          </details>`;
+          <article class="route-card">
+            <div class="route-card-head">
+              <span class="route-card-name">${modeIcon(`${cleanRouteName} ${r.duration || ""} ${r.fare_jpy || ""}`)} ${esc(clip(r.name, 30))}</span>
+              ${fareText ? `<span class="pill">${esc(fareText)}</span>` : ""}
+            </div>
+            <div class="route-card-strip">${strip || `<div class="tl-move-text">⏱ ${esc(clip(mins || r.verdict || "", 40))}</div>`}</div>
+            ${fold("📋", "細節與班次", lines.join(""))}
+          </article>`;
       })
       .join("");
 
     pEl.innerHTML = `
-      <article class="ticket-card">
-        <div class="ticket-head ticket-head--pass">
-          <span>🎫 買套票划算嗎？</span>
-        </div>
-        <div class="ticket-body">
-          ${rec ? `<div style="font-size:17px;line-height:1.6;">${formatRichText(rec)}</div>` : ""}
-          ${routesHtml}
-        </div>
-      </article>`;
+      ${recFirst ? `<div class="verdict"><span class="verdict-ico" aria-hidden="true">🎫</span><div><b>套票結論</b><br>${esc(clip(recFirst, 90))}</div></div>` : ""}
+      ${routesHtml}
+      ${rec && rec.length > recFirst.length + 2 ? `<div class="fold-group">${fold("🧮", "套票完整試算", `<div>${formatRichText(rec)}</div>`)}</div>` : ""}`;
   }
 
   /* ------------------------------------------------------------------------
-     "⋯ 更多" Menu Sheet (WFA, YouTube, Download JSON, Methodology, Share)
+     "⋯ 更多" Menu (WFA, YouTube, Download JSON, Methodology, Share)
      ------------------------------------------------------------------------ */
   function openMoreMenu() {
+    const nCafe = (state.trip?.wfa_guide?.cafes || []).length;
+    const nVid = (state.trip?.youtube_library?.videos || []).length;
+    const nCh = (state.channels?.items || []).length;
     openSheet(
-      "⋯ 更多工具",
+      "更多工具",
       `
-      <div class="sheet-actions">
-        <button type="button" class="menu-btn" id="mShare"><span>🔗 分享連結（含收藏）</span><span>›</span></button>
-        <button type="button" class="menu-btn" id="mWfa"><span>💻 WFA 咖啡廳（9 間）</span><span>›</span></button>
-        <button type="button" class="menu-btn" id="mYt"><span>▶️ YouTuber 影片庫</span><span>›</span></button>
-        <button type="button" class="menu-btn" id="mDl"><span>⬇️ 下載頻道清單 JSON</span><span>›</span></button>
-        <button type="button" class="menu-btn" id="mMethod"><span>🔍 資料來源與方法說明</span><span>›</span></button>
+      <div class="menu-grid">
+        <button type="button" class="menu-tile" id="mShare"><span class="menu-tile-ico" aria-hidden="true">🔗</span><span class="menu-tile-lbl">分享</span><span class="menu-tile-sub">連結含收藏</span></button>
+        <button type="button" class="menu-tile" id="mWfa"><span class="menu-tile-ico" aria-hidden="true">💻</span><span class="menu-tile-lbl">WFA 咖啡</span><span class="menu-tile-sub">${nCafe} 間可工作</span></button>
+        <button type="button" class="menu-tile" id="mYt"><span class="menu-tile-ico" aria-hidden="true">▶️</span><span class="menu-tile-lbl">YouTuber</span><span class="menu-tile-sub">${nVid} 部影片</span></button>
+        <button type="button" class="menu-tile" id="mDl"><span class="menu-tile-ico" aria-hidden="true">⬇️</span><span class="menu-tile-lbl">下載 JSON</span><span class="menu-tile-sub">${nCh} 個頻道</span></button>
+        <button type="button" class="menu-tile" id="mMethod"><span class="menu-tile-ico" aria-hidden="true">🔍</span><span class="menu-tile-lbl">方法說明</span><span class="menu-tile-sub">資料怎麼來</span></button>
       </div>`,
       (body) => {
         body.querySelector("#mShare")?.addEventListener("click", () => {
@@ -995,33 +1223,37 @@
         }
         return true;
       });
-      container.innerHTML = filtered
-        .map((c) => {
-          const m = safeHref(c.google_maps_url);
-          return `
-            <div class="mini-card">
-              <h4 class="mini-card-title">${esc(c.name_zh)}</h4>
-              <div class="sheet-badges">
-                <span class="pill">${esc(c.area || "")}</span>
-                ${c.has_wifi ? `<span class="pill pill--wfa">Wi-Fi</span>` : ""}
-                ${c.has_power ? `<span class="pill pill--wfa">⚡ 插座</span>` : ""}
-              </div>
-              <div>${formatRichText(c.ny_status_1228_1231 || "")}</div>
-              ${m ? `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--green big-btn--block">🗺️ 導航</a>` : ""}
-            </div>`;
-        })
-        .join("");
+      container.innerHTML = filtered.length
+        ? filtered
+            .map((c) => {
+              const m = safeHref(c.google_maps_url);
+              return `
+                <div class="list-card">
+                  <div style="min-width:0">
+                    <div class="list-card-title">${esc(c.name_zh)}</div>
+                    <div class="sheet-badges">
+                      ${c.area ? `<span class="pill">📍 ${esc(clip(c.area, 10))}</span>` : ""}
+                      ${c.has_wifi ? `<span class="pill pill--wfa">📶 Wi-Fi</span>` : ""}
+                      ${c.has_power ? `<span class="pill pill--wfa">⚡ 插座</span>` : ""}
+                    </div>
+                    ${c.ny_status_1228_1231 ? `<div class="list-card-sub">🗓️ ${esc(clip(c.ny_status_1228_1231, 70))}</div>` : ""}
+                  </div>
+                  ${m ? `<a href="${esc(m)}" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="導航到 ${esc(c.name_zh)}">🗺️</a>` : ""}
+                </div>`;
+            })
+            .join("")
+        : `<div class="note-card">沒有符合條件的咖啡廳</div>`;
     };
 
     openSheet(
-      "💻 美野島 WFA 咖啡廳",
+      "💻 WFA 咖啡廳",
       `
-      <div class="filter-row" id="wfaChips">
+      <div class="filter-row">
         <button type="button" class="filter-chip ${state.wfaFilter === "all" ? "is-active" : ""}" data-wf="all">全部</button>
         <button type="button" class="filter-chip ${state.wfaFilter === "power" ? "is-active" : ""}" data-wf="power">⚡ 有插座</button>
         <button type="button" class="filter-chip ${state.wfaFilter === "dec31" ? "is-active" : ""}" data-wf="dec31">12/31 有開</button>
       </div>
-      <div id="wfaListBox" style="display:grid;gap:12px;"></div>`,
+      <div id="wfaListBox" style="display:grid;gap:8px;"></div>`,
       (body) => {
         const listBox = body.querySelector("#wfaListBox");
         renderList(listBox);
@@ -1046,24 +1278,27 @@
           .map((v) => {
             const vh = safeHref(v.url);
             const spots = Array.isArray(v.spots) ? v.spots : [];
+            const spotsBody = spots.length
+              ? `<div class="src-links">${spots
+                  .map((sp) => {
+                    const sh = safeHref(sp.youtube_link);
+                    return sh
+                      ? `<a class="src-link" href="${esc(sh)}" target="_blank" rel="noopener noreferrer">▶ ${esc(sp.timestamp)} ${esc(clip(sp.name_zh, 10))}</a>`
+                      : `<span class="src-link">${esc(clip(sp.name_zh, 10))}</span>`;
+                  })
+                  .join("")}</div>`
+              : "";
             return `
-              <details class="fold">
-                <summary>${esc(v.channel_title)} · ${esc(String(v.region_tag || "").split("（")[0])}</summary>
-                <div class="fold-body">
-                  <div><strong>${esc(v.title)}</strong></div>
-                  ${vh ? `<a href="${esc(vh)}" target="_blank" rel="noopener noreferrer" class="big-btn big-btn--brick big-btn--block">▶️ 看影片</a>` : ""}
-                  ${
-                    spots.length
-                      ? `<ul>${spots
-                          .map((sp) => {
-                            const sh = safeHref(sp.youtube_link);
-                            return `<li>${sh ? `<a href="${esc(sh)}" target="_blank" rel="noopener noreferrer">[${esc(sp.timestamp)}]</a> ` : ""}${esc(sp.name_zh)}</li>`;
-                          })
-                          .join("")}</ul>`
-                      : ""
-                  }
+              <div class="route-card">
+                <div class="list-card" style="border:0">
+                  <div style="min-width:0">
+                    <div class="list-card-title">${esc(clip(v.title, 46))}</div>
+                    <div class="list-card-sub">📺 ${esc(v.channel_title)} · ${esc(String(v.region_tag || "").split("（")[0])}</div>
+                  </div>
+                  ${vh ? `<a href="${esc(vh)}" target="_blank" rel="noopener noreferrer" class="icon-btn" style="background:var(--mojiko);color:#fff;border-color:var(--mojiko)" aria-label="看影片">▶</a>` : ""}
                 </div>
-              </details>`;
+                ${fold("📍", "影片中的景點", spotsBody, { count: spots.length ? `${spots.length} 個` : "" })}
+              </div>`;
           })
           .join("");
       } else {
@@ -1074,20 +1309,20 @@
           return `${c.name || ""} ${c.handle || ""} ${c.focus || ""}`.toLowerCase().includes(q);
         });
         box.innerHTML = `
-          <input type="search" id="chSearchBox" class="menu-search" placeholder="搜尋頻道…" value="${esc(state.chQuery)}" />
-          <div style="display:grid;gap:10px;margin-top:4px;">
-            ${list
-              .map((c) => {
-                const href = safeHref(c.channel_url);
-                return `
-                  <div class="mini-card">
-                    <h4 class="mini-card-title">${c.is_new ? "✨ " : ""}${esc(c.name)}</h4>
-                    <div style="font-size:16px;color:var(--ink-muted);">${esc(c.focus || "")}</div>
-                    ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">前往頻道 ↗</a>` : ""}
-                  </div>`;
-              })
-              .join("")}
-          </div>`;
+          <input type="search" id="chSearchBox" class="menu-search" placeholder="搜尋頻道…" value="${esc(state.chQuery)}" aria-label="搜尋頻道" />
+          ${list
+            .map((c) => {
+              const href = safeHref(c.channel_url);
+              return `
+                <div class="list-card">
+                  <div style="min-width:0">
+                    <div class="list-card-title">${c.is_new ? "✨ " : ""}${esc(c.name)}</div>
+                    ${c.focus ? `<div class="list-card-sub">${esc(clip(c.focus, 60))}</div>` : ""}
+                  </div>
+                  ${href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" class="icon-btn icon-btn--sm" aria-label="前往頻道 ${esc(c.name)}">↗</a>` : ""}
+                </div>`;
+            })
+            .join("")}`;
         const sb = box.querySelector("#chSearchBox");
         if (sb) {
           sb.addEventListener("input", () => {
@@ -1108,10 +1343,10 @@
       "▶️ YouTuber 影片庫",
       `
       <div class="filter-row">
-        <button type="button" class="filter-chip ${state.ytView === "videos" ? "is-active" : ""}" data-yv="videos">影片（${videos.length}）</button>
-        <button type="button" class="filter-chip ${state.ytView === "channels" ? "is-active" : ""}" data-yv="channels">頻道（${channels.length}）</button>
+        <button type="button" class="filter-chip ${state.ytView === "videos" ? "is-active" : ""}" data-yv="videos">影片 ${videos.length}</button>
+        <button type="button" class="filter-chip ${state.ytView === "channels" ? "is-active" : ""}" data-yv="channels">頻道 ${channels.length}</button>
       </div>
-      <div id="ytBox" style="display:grid;gap:10px;"></div>`,
+      <div id="ytBox" style="display:grid;gap:8px;"></div>`,
       (body) => {
         const box = body.querySelector("#ytBox");
         drawContent(box);
@@ -1131,15 +1366,15 @@
       state.trip?.meta?.youtube_methodology_note ||
       "雲端環境受 YouTube 防爬限制未直接下載 .mp4 影音檔；改以精讀官方字幕、章節時間軸、資訊欄與觀眾留言萃取景點與避雷情報，並對照官網核實 2026–2027 營業資訊。";
     openSheet(
-      "🔍 資料來源與方法說明",
+      "🔍 資料來源與方法",
       `
-      <div class="mini-card">
-        <div>${formatRichText(note)}</div>
+      <div class="act-row" style="margin-top:0">
+        <div class="act" style="cursor:default"><span class="act-ico" aria-hidden="true">📺</span><span>YouTube 字幕</span></div>
+        <div class="act" style="cursor:default"><span class="act-ico" aria-hidden="true">🏛️</span><span>官網核實</span></div>
+        <div class="act" style="cursor:default"><span class="act-ico" aria-hidden="true">📅</span><span>${esc(state.trip?.meta?.updated_at || "2026-12-23")}</span></div>
       </div>
-      <div class="mini-card">
-        <div><strong>更新日期：</strong>${esc(state.trip?.meta?.updated_at || "2026-12-23")}</div>
-        <div>出發前若遇臨時公告，請以各景點官方網站最新資訊為準。</div>
-      </div>`
+      <div class="note-card" style="margin-top:12px">${formatRichText(note)}</div>
+      <div class="note-card">出發前若遇臨時公告，請以各景點官方網站最新資訊為準。</div>`
     );
   }
 
