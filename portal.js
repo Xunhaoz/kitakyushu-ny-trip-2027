@@ -9,15 +9,19 @@
     },
     a: {
       title: "時間尺總覽版 · 北九州跨年旅 2026–27",
+      label: "時間尺總覽版",
       hash: "#a",
       baseDir: "./edition-a/",
       entry: "./edition-a/index.html",
+      pathHint: "/edition-a/",
     },
     b: {
       title: "寫真 Bento 版 · 北九州跨年旅 2026–27",
+      label: "寫真 Bento 版",
       hash: "#b",
       baseDir: "./edition-b/",
       entry: "./edition-b/index.html",
+      pathHint: "/edition-b/",
     },
   };
 
@@ -47,7 +51,10 @@
   const brandLink = document.getElementById("brandLink");
   const tabOrder = ["home", "a", "b"];
 
-  const mounted = { a: false, b: false };
+  const frameState = {
+    a: { status: "idle", pollId: 0, slowId: 0, timeoutId: 0, lastHash: "", bound: false },
+    b: { status: "idle", pollId: 0, slowId: 0, timeoutId: 0, lastHash: "", bound: false },
+  };
   let activeTab = "home";
 
   /**
@@ -108,29 +115,178 @@
     return { tab: "home", forwardHash: "" };
   }
 
+  function clearFrameTimers(key) {
+    const st = frameState[key];
+    if (!st) return;
+    if (st.pollId) {
+      window.clearInterval(st.pollId);
+      st.pollId = 0;
+    }
+    if (st.slowId) {
+      window.clearTimeout(st.slowId);
+      st.slowId = 0;
+    }
+    if (st.timeoutId) {
+      window.clearTimeout(st.timeoutId);
+      st.timeoutId = 0;
+    }
+  }
+
+  function setLoaderUI(key, mode, message) {
+    const loader = loaders[key];
+    if (!loader) return;
+    const textEl = loader.querySelector(".frame-loader__text");
+    const actionsEl = loader.querySelector(".frame-loader__actions");
+    if (textEl && message) textEl.textContent = message;
+
+    if (mode === "done") {
+      loader.classList.add("is-done");
+      loader.classList.remove("is-error");
+      if (actionsEl) actionsEl.hidden = true;
+    } else if (mode === "loading") {
+      loader.classList.remove("is-done", "is-error");
+      if (actionsEl) actionsEl.hidden = true;
+    } else if (mode === "slow") {
+      loader.classList.remove("is-done", "is-error");
+      if (actionsEl) actionsEl.hidden = false;
+    } else if (mode === "error") {
+      loader.classList.remove("is-done");
+      loader.classList.add("is-error");
+      if (actionsEl) actionsEl.hidden = false;
+    }
+  }
+
+  function isFrameContentReady(key) {
+    const iframe = frames[key];
+    const meta = EDITION_META[key];
+    if (!iframe || !meta) return false;
+    try {
+      const doc = iframe.contentDocument;
+      if (!doc || !doc.location) return false;
+      const href = doc.location.href || "";
+      if (!href || href === "about:blank" || !href.includes(meta.pathHint)) {
+        return false;
+      }
+      if (key === "b") {
+        const root = doc.getElementById("root");
+        return Boolean(root && root.childElementCount > 0);
+      }
+      return (
+        doc.readyState === "complete" ||
+        (doc.readyState === "interactive" && Boolean(doc.body && doc.body.childElementCount > 0))
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function markFrameReady(key) {
+    const st = frameState[key];
+    if (!st || st.status === "ready") return;
+    st.status = "ready";
+    clearFrameTimers(key);
+    setLoaderUI(key, "done");
+    updateFullscreenHref();
+  }
+
+  function markFrameError(key, message) {
+    const st = frameState[key];
+    if (!st || st.status === "ready") return;
+    st.status = "error";
+    clearFrameTimers(key);
+    setLoaderUI(key, "error", message || "載入失敗，請重試或直接開啟");
+  }
+
+  function bindFrameEvents(key) {
+    const st = frameState[key];
+    const iframe = frames[key];
+    const meta = EDITION_META[key];
+    if (!st || !iframe || !meta || st.bound) return;
+    st.bound = true;
+
+    iframe.addEventListener("load", () => {
+      // Ignore stray about:blank load events before the target edition URL is active
+      try {
+        const href = iframe.contentWindow?.location?.href || "";
+        if (!href || href === "about:blank" || !href.includes(meta.pathHint)) {
+          return;
+        }
+      } catch {
+        // Cross-origin fallback: proceed to hide loader
+      }
+      if (st.status === "loading" || st.status === "error") {
+        markFrameReady(key);
+      } else {
+        updateFullscreenHref();
+      }
+    });
+
+    iframe.addEventListener("error", () => {
+      if (st.status === "loading") {
+        markFrameError(key, `${meta.label}載入失敗，請重試或直接開啟`);
+      }
+    });
+  }
+
+  function loadFrame(key, targetHash, forceReload = false) {
+    const iframe = frames[key];
+    const meta = EDITION_META[key];
+    const st = frameState[key];
+    if (!iframe || !meta || !st) return;
+
+    bindFrameEvents(key);
+    clearFrameTimers(key);
+
+    st.status = "loading";
+    st.lastHash = targetHash || "";
+    setLoaderUI(key, "loading", `載入${meta.label}…`);
+
+    const cacheBust = forceReload ? `?r=${Date.now()}` : "";
+    iframe.src = `${meta.entry}${cacheBust}${st.lastHash}`;
+
+    // Hide loader as soon as same-origin app renders (don't wait on slow external fonts/subresources)
+    st.pollId = window.setInterval(() => {
+      if (isFrameContentReady(key)) {
+        markFrameReady(key);
+      }
+    }, 150);
+
+    // Surface retry/direct-open controls if network is slow (e.g., weak mobile 4G)
+    st.slowId = window.setTimeout(() => {
+      if (st.status === "loading") {
+        setLoaderUI(key, "slow", `網路較慢，仍在載入${meta.label}…`);
+      }
+    }, 7000);
+
+    // Stop spinner and invite retry if iframe fails to settle after 20s
+    st.timeoutId = window.setTimeout(() => {
+      if (st.status === "loading") {
+        markFrameError(key, `${meta.label}載入逾時，請重試或直接開啟`);
+      }
+    }, 20000);
+  }
+
   function ensureFrameMounted(key, forwardHash) {
     const iframe = frames[key];
-    const loader = loaders[key];
     const meta = EDITION_META[key];
-    if (!iframe || !meta) return;
+    const st = frameState[key];
+    if (!iframe || !meta || !st) return;
 
     const targetHash = forwardHash || "";
 
-    if (!mounted[key]) {
-      mounted[key] = true;
-      iframe.addEventListener(
-        "load",
-        () => {
-          if (loader) loader.classList.add("is-done");
-          updateFullscreenHref();
-        },
-        { once: true }
-      );
-      iframe.src = `${meta.entry}${targetHash}`;
+    if (st.status === "idle" || st.status === "error") {
+      loadFrame(key, targetHash, st.status === "error");
       return;
     }
 
-    // Already mounted: keep state preserved unless an explicit deep-link hash was requested
+    if (st.status === "loading") {
+      if (isFrameContentReady(key)) {
+        markFrameReady(key);
+      }
+      return;
+    }
+
+    // Already ready: keep state preserved unless an explicit deep-link hash was requested
     if (targetHash) {
       try {
         if (iframe.contentWindow && iframe.contentWindow.location) {
@@ -146,7 +302,7 @@
       } catch {
         // Fallback if location cannot be accessed
       }
-      iframe.src = `${meta.entry}${targetHash}`;
+      loadFrame(key, targetHash, false);
     }
   }
 
@@ -296,6 +452,27 @@
   window.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && activeTab !== "home") {
       activateTab("home", { updateHash: true });
+    }
+  });
+
+  // Retry buttons inside slow/timed-out iframe loaders
+  document.querySelectorAll("[data-retry-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetTab = btn.getAttribute("data-retry-tab");
+      if (targetTab && frameState[targetTab]) {
+        loadFrame(targetTab, frameState[targetTab].lastHash || "", true);
+      }
+    });
+  });
+
+  // Recover if mobile browser resumed from background/bfcache while a frame finished or stalled
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    if (activeTab !== "home" && frameState[activeTab]) {
+      const st = frameState[activeTab];
+      if (st.status === "loading" && isFrameContentReady(activeTab)) {
+        markFrameReady(activeTab);
+      }
     }
   });
 
